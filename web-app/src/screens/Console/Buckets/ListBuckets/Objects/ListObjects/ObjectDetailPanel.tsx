@@ -754,6 +754,7 @@ const ObjectDetailPanel = ({
             "& .ObjectDetailsTitle": {
               display: "flex",
               alignItems: "center",
+              minWidth: 0,
               "& .min-icon": {
                 width: 20,
                 height: 20,
@@ -785,7 +786,7 @@ const ObjectDetailPanel = ({
             title={
               <div className={"ObjectDetailsTitle"}>
                 {displayFileIconName(objectName || "", true)}
-                <span className={"objectNameContainer"}>
+                <span className={"objectNameContainer"} title={objectName}>
                   <bdi dir="ltr">{objectName}</bdi>
                 </span>
               </div>
