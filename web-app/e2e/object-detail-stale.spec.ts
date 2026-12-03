@@ -210,6 +210,36 @@ const readPanelSamples = (page: Page) =>
 test.describe("authenticated object browser", () => {
   test.use({ storageState: minioadminFile });
 
+  test("long filenames fit the object details header on desktop and mobile", async ({
+    page,
+  }) => {
+    const filename = "6607413398654980bb9c7f7be5caa620".repeat(2) + ".jpg";
+    await minioClient.putObject(bucketName, filename, Buffer.from("image"));
+    await page.goto(`${browserURL}/${filename}`);
+
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const panel = page.getByRole(width === 390 ? "dialog" : "region", {
+        name: "Object details",
+        exact: true,
+      });
+      const title = panel.locator(".actionTitle");
+      const name = title.locator(".objectNameContainer");
+      await expect(name).toHaveText(filename);
+      expect(
+        await title.evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(1);
+      expect(
+        await name.evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeGreaterThan(0);
+      await expect(name).toHaveCSS("text-overflow", "ellipsis");
+      await expect(name).toHaveAttribute("title", filename);
+      await expect(
+        panel.locator(".detailContainer").getByText(filename, { exact: true }),
+      ).toBeVisible();
+    }
+  });
+
   test("an empty versioning response keeps the object list usable", async ({
     page,
   }) => {
