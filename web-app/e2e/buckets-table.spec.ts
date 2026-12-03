@@ -338,6 +338,52 @@ for (const width of [1440, 390]) {
   });
 }
 
+test("Objects fits beside the expanded sidebar while bucket rows scroll", async ({
+  page,
+}) => {
+  const many = Array.from({ length: 20 }, (_, i) => ({
+    ...buckets[0],
+    name: `bucket-${i}`,
+  }));
+  await page.route("**/api/v1/buckets", (route) =>
+    route.fulfill({ json: { buckets: many, usageUpdatedAt: at } }),
+  );
+  await page.goto(`${SERVER_ENDPOINT}/buckets?sort=objects&dir=desc`);
+  const table = page.getByRole("table", { name: "Buckets", exact: true });
+  const header = table.getByRole("columnheader", { name: "Objects" });
+  for (const width of [1440, 1280, 1200, 768]) {
+    await page.setViewportSize({ width, height: 800 });
+    if (width >= 1200) {
+      await expect(
+        page.getByRole("button", { name: "Collapse menu", exact: true }),
+      ).toBeVisible();
+    }
+    await expect(header).toHaveAttribute("aria-sort", "descending");
+    await expect(header.locator("svg")).toBeVisible();
+    expect(
+      await header
+        .locator(".sortLabel")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+    ).toBe(true);
+    expect(
+      await table
+        .getByRole("rowgroup")
+        .evaluate((el) => el.scrollHeight > el.clientHeight),
+    ).toBe(true);
+    const row = table.locator(".bucketRow").first();
+    const edges = (cells: Element[]) =>
+      cells.map((el) => el.getBoundingClientRect().left);
+    expect(await table.getByRole("columnheader").evaluateAll(edges)).toEqual(
+      await row.getByRole("cell").evaluateAll(edges),
+    );
+  }
+  await page.setViewportSize({ width: 700, height: 800 });
+  await expect(header).toBeHidden();
+  await expect(
+    table.getByRole("button", { name: "Current size" }),
+  ).toBeVisible();
+});
+
 // "wide" stands in for Linux fallback fonts: Verdana has metrics close to
 // DejaVu Sans, which Chromium uses for system-ui on stock Ubuntu.
 for (const font of ["default", "wide"] as const)
