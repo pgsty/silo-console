@@ -25,7 +25,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Get official govulncheck
-        run: go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
         shell: bash
       - name: Run govulncheck
         run: govulncheck ./...

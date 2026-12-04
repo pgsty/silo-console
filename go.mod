@@ -54,7 +54,7 @@ require (
 	github.com/minio/madmin-go/v3 v3.0.110
 	github.com/minio/mc v0.0.0-20251106162529-77f82e18b540
 	// Verified upstream commit adds multipart, read/seek and batch-delete fixes after v7.4.1.
-	github.com/minio/minio-go/v7 v7.4.2-0.20261025165926-320af050c445
+	github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678
 	github.com/minio/selfupdate v0.6.0
 	github.com/minio/websocket v1.6.0
 	github.com/mitchellh/go-homedir v1.1.0
