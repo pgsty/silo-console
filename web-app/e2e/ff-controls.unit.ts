@@ -58,6 +58,11 @@ test("painted press geometry, loading width, keyboard controls and portal lifecy
     });
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    await page.clock.install();
+    // pauseAt needs a future instant while the page clock is running.
+    const pauseTimers = async () =>
+      page.clock.pauseAt((await page.evaluate(() => Date.now())) + 60_000);
+    const halfModalExitMs = 160 / 2;
     await page.setContent('<div id="root"></div>');
     await page.addScriptTag({ content: script });
     for (const width of [80, 400]) {
@@ -151,17 +156,19 @@ test("painted press geometry, loading width, keyboard controls and portal lifecy
     });
     await expect(child).toBeVisible();
     await expect(child).toHaveAttribute("data-surface-level", "8");
+    await pauseTimers();
     await page.keyboard.press("Escape");
     await expect(child).toHaveCount(0);
     await expect(parent).toBeVisible();
     await expect(page.locator("#open-child")).toBeFocused();
     await page.keyboard.press("Escape");
+    await page.clock.runFor(halfModalExitMs);
     const exiting = page
       .locator('.modalBoxMain[aria-hidden="true"]')
       .filter({ has: page.getByText("Parent dialog", { exact: true }) });
-    expect(await exiting.evaluate((element) => element.inert)).toBe(true);
-    // The paint is retained during exit, while focus has already returned.
-    await expect(exiting.locator('[role="dialog"]')).toHaveCount(1);
+    await expect(exiting).toHaveJSProperty("inert", true);
+    // The panel is still mounted during exit, while focus has already returned.
+    await expect(exiting.locator('[role="dialog"]')).toBeVisible();
     await expect(page.locator("#open")).toBeFocused();
     await page.keyboard.press("Tab");
     expect(
@@ -172,7 +179,8 @@ test("painted press geometry, loading width, keyboard controls and portal lifecy
           ),
       ),
     ).toBe(false);
-    await expect(exiting).toHaveCount(0);
+    await page.clock.resume();
+    await expect(page.locator(".modalBoxMain")).toHaveCount(0);
     await page.locator("#open").click();
     await page.locator("#open-sibling").click();
     await page.locator("#close-underlying").click();
@@ -280,17 +288,22 @@ test("painted press geometry, loading width, keyboard controls and portal lifecy
       inputRect!.y + inputRect!.height / 2,
     );
     // Clear the focus tooltip and its skip window before measuring a fresh entry.
+    await pauseTimers();
     await page.locator("#field").focus();
     await page.mouse.move(0, 0);
-    await page.waitForTimeout(350);
+    await page.clock.runFor(300);
     await page.locator("#tip1").hover();
-    await page.waitForTimeout(100);
+    await page.clock.runFor(199);
     await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await page.clock.runFor(1);
     await expect(page.getByRole("tooltip")).toHaveText("First tooltip");
     const tip = page.getByRole("tooltip");
     await expect(page.locator("main [role=tooltip]")).toHaveText(
       "First tooltip",
     );
+    // Opening schedules the CSS entry transition on the next animation frame.
+    await page.clock.runFor(16);
+    await expect(tip).toHaveCSS("opacity", "1");
     const triggerBounds = (await page.locator("#tip1").boundingBox())!;
     const tipBounds = (await tip.boundingBox())!;
     await test.info().attach("tooltip-main-geometry", {
@@ -309,15 +322,17 @@ test("painted press geometry, loading width, keyboard controls and portal lifecy
       y += 1
     ) {
       await page.mouse.move(bridgeX, y);
-      await page.waitForTimeout(80);
+      await page.clock.runFor(80);
       await expect(tip).toBeVisible();
     }
     await page.locator("#tip2").hover();
-    await page.waitForTimeout(30);
+    // A warm hover opens on a zero-delay timer.
+    await page.clock.runFor(0);
     await expect(page.getByRole("tooltip").last()).toHaveText("Second tooltip");
     await page.mouse.move(0, 0);
-    await page.waitForTimeout(100);
     await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await page.clock.resume();
+    await expect(page.locator('[role="tooltip"]')).toHaveCount(0);
     await page
       .locator("#native-dialog")
       .evaluate((element) => (element as HTMLDialogElement).showModal());
@@ -362,13 +377,16 @@ test("painted press geometry, loading width, keyboard controls and portal lifecy
     await expect(page.locator("#captured-name")).toHaveText("Captured 1");
     expect((await audit()).modalActive).toBe(true);
     await page.locator("#captured-draft").fill("Canceled local draft");
+    await pauseTimers();
     await page.locator("#close-captured").click();
+    await page.clock.runFor(halfModalExitMs);
     const retained = page
       .locator('.modalBoxMain[aria-hidden="true"]')
       .filter({ has: page.locator("#captured-name") });
-    expect(await retained.evaluate((element) => element.inert)).toBe(true);
-    await expect(page.locator("#captured-name")).toHaveText("Captured 1");
+    await expect(retained).toHaveJSProperty("inert", true);
+    await expect(retained.locator("#captured-name")).toHaveText("Captured 1");
     await page.locator("#open-captured").click();
+    await page.clock.resume();
     await expect(page.locator("#captured-name")).toHaveText("Captured 2");
     await expect(page.locator("#captured-draft")).toHaveValue("Captured 2");
     await expect.poll(audit).toEqual({
