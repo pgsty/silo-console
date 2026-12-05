@@ -29,6 +29,9 @@ import ar_screens from "./locales/ar/screens";
 import tr_chrome from "./locales/tr/chrome";
 import tr_help from "./locales/tr/help";
 import tr_screens from "./locales/tr/screens";
+import ko_chrome from "./locales/ko/chrome";
+import ko_help from "./locales/ko/help";
+import ko_screens from "./locales/ko/screens";
 
 export interface LocaleSpec {
   label: string;
@@ -63,6 +66,7 @@ export const LOCALES = {
   ja: { label: "日本語", tag: "ja", dir: "ltr", tier: "maintained" },
   ar: { label: "العربية", tag: "ar", dir: "rtl", tier: "maintained" },
   tr: { label: "Türkçe", tag: "tr", dir: "ltr", tier: "maintained" },
+  ko: { label: "한국어", tag: "ko", dir: "ltr", tier: "maintained" },
 } as const satisfies Record<string, LocaleSpec>;
 
 export type Lang = keyof typeof LOCALES;
@@ -88,4 +92,5 @@ export const CATALOGS: Record<Lang, Dictionary> = {
   ja: { ...ja_help, ...ja_screens, ...ja_chrome },
   ar: { ...ar_help, ...ar_screens, ...ar_chrome },
   tr: { ...tr_help, ...tr_screens, ...tr_chrome },
+  ko: { ...ko_help, ...ko_screens, ...ko_chrome },
 };
