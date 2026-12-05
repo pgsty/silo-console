@@ -1,5 +1,21 @@
 # Changelog
 
+## Release v2.8.0
+
+- Save only changed, supported API settings. Updating the replication worker
+  limit or another setting preserves the CORS allowlist and environment
+  overrides.
+- On Windows, downloads from deep prefixes use the selected object and version
+  and honor the filename entered in the rename dialog. Long names fit the
+  Object details header on desktop and mobile. Hover over the title to see
+  the full name. ([SILO #367](https://github.com/pgsty/silo/issues/367))
+- Keep environment-controlled LDAP and OpenID fields aligned with their
+  tooltips at narrow widths and retain keyboard access to the indicators.
+- Rebuild the embedded frontend from the lockfile with DOMPurify 3.5.1 and
+  the updated router.
+  Use silo-pkg v3.17.0, the mcli 20261206 source commit and the verified
+  upstream minio-go revision for uploads.
+
 ## Release v2.7.2
 
 - Sync embedded release metadata (`2.7.2`), `docs/Embedding.md`, `docs/README.md`,
