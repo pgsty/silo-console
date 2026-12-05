@@ -239,16 +239,15 @@ and resolves `github.com/minio/minio-go/v7` upstream. The maintained mc source
 keeps the compatibility module path `github.com/minio/mc` and lives in
 `pgsty/mc`. Console pins an immutable Go pseudo-version: either a published
 calendar release or a commit accepted on main with successful CI. The current
-selection is the published mcli 20261112 source recorded in
-`hack/deps-release.json`. Selecting it
-as a dependency does not create another mcli release. An embedding server must
+selection is the validated mc commit `81296ef3fe79` recorded as
+`source_commit` in `hack/deps-release.json`. An embedding server must
 copy this replacement because Go ignores replacements declared by dependency
 modules:
 
 <!-- silo-replacements:begin -->
 ```go
 replace (
-	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261111180825-a37a9f054fba
+	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261205115855-81296ef3fe79
 )
 ```
 <!-- silo-replacements:end -->
