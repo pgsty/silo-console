@@ -26,7 +26,7 @@ import React, {
 } from "react";
 import { createPortal } from "react-dom";
 import { useControlLabels } from "../../global/ControlLabels";
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import { ModalBoxProps } from "./ModalBox.types";
 import { Elevated } from "../../global/SurfaceLevel";
 import {
@@ -66,6 +66,10 @@ const syncCloseIds = () =>
   });
 const focusable =
   'button:not(:disabled),a[href],input:not(:disabled):not([type="hidden"]),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])';
+const earlyExitFade = keyframes`
+  from { opacity: 1; }
+  to { opacity: 0; }
+`;
 const Root = styled.div<{
   $inline: boolean;
   $shown: boolean;
@@ -90,6 +94,9 @@ const Root = styled.div<{
       $shown
         ? "var(--dur-slow,240ms) var(--ease-slow,ease-out)"
         : "160ms var(--ease-exit,ease-in)"};
+  &[data-early-exit] {
+    animation: ${earlyExitFade} 160ms var(--ease-exit,ease-in) both;
+  }
   .modalContainer {
     ${type("body")} box-sizing: border-box;
     width: calc(100% - 32px);
@@ -154,6 +161,9 @@ const Root = styled.div<{
     .title { min-width: 0; overflow-wrap: anywhere; }
   }
   @media (prefers-reduced-motion: reduce) {
+    &[data-early-exit] {
+      animation-duration: var(--dur-fast, 80ms);
+    }
     .modalContainer {
       transform: none;
       transition: none;
@@ -228,10 +238,19 @@ const ModalBox: FC<ModalBoxProps> = ({
       const frame = requestAnimationFrame(() => setShown(true));
       return () => cancelAnimationFrame(frame);
     }
+    // Before the entrance has painted, transitioning back to opacity zero
+    // would leave the retained dialog invisible for the entire exit.
+    const node = root.current;
+    if (!host && node && getComputedStyle(node).opacity === "0") {
+      node.setAttribute("data-early-exit", "");
+    }
     setShown(false);
     const exit = setTimeout(() => setMounted(false), 160);
-    return () => clearTimeout(exit);
-  }, [open, mounted]);
+    return () => {
+      clearTimeout(exit);
+      node?.removeAttribute("data-early-exit");
+    };
+  }, [open, mounted, host]);
   useEffect(() => {
     const node = panel.current;
     if (!modalOpen || !mounted || !node) return;

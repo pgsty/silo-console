@@ -35,13 +35,14 @@ export const ModalPresence = ({
   }
   const lastChild = useRef<ReactNode>(open ? children : null);
   useLayoutEffect(() => {
-    if (open) lastChild.current = children;
+    if (open) {
+      // Retain this generation before another input can close it.
+      lastChild.current = children;
+      setPresent(true);
+    }
   }, [open, children]);
   useEffect(() => {
-    if (open) {
-      setPresent(true);
-      return;
-    }
+    if (open) return;
     const timer = setTimeout(() => {
       setPresent(false);
       lastChild.current = null;

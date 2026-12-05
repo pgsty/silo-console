@@ -468,3 +468,9 @@ isolation alongside the existing English/Chinese regression suite.
 The shared DropdownSelector popup is statically imported so the language menu
 works without a network after initial load. Popup visibility, modal presence,
 keyboard interaction and exit transitions still use the existing shared hooks.
+
+### Early dialog dismissal
+
+ModalBox fades out a portal dismissed before its entrance becomes visible.
+The retained panel is inert throughout the exit. The reduced-motion preference
+shortens this fade to the same duration as the ordinary reduced-motion exit.
