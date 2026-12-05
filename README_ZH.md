@@ -8,19 +8,11 @@ SILO 对象存储的 Web 管理控制台，由 Pigsty 社区维护。前端使�
 
 这是从开源 MinIO Console 延续而来的独立项目，与 MinIO, Inc. 无隶属、赞助或背书关系。MinIO 名称用于说明上游来源与兼容谱系。
 
-## SILO Console 2.7.2
+## SILO Console 2.8.0
 
-**SILO Console 2.7.2** 同步内嵌发布元数据与嵌入／依赖文档以配套 SILO Server `20261112` 交付，完整包含 2.7.1 的服务账户三态内联策略编辑（含在编辑弹窗内直接显示保存报错）、IAM／桶策略严格 JSON 校验及 `--host 0.0.0.0` 下 HTTP→HTTPS 重定向保留请求主机名（未显式设置 `CONSOLE_SECURE_TLS_HOST` 时），基于 Go 1.27.4、silo-pkg v3.16.1 与 mcli 20261112 构建，并保留 2.7.0 的十种界面语言、阿拉伯语 RTL、容器 HTTPS／临时文件与用量后台任务修复。
-发布制品见 [GitHub Releases](https://github.com/pgsty/silo-console/releases/tag/v2.7.2)，变更清单见 [CHANGELOG.md](CHANGELOG.md#release-v272)，背景特性参见 [Console 2.7.1 发布说明](https://silo.pgsty.com/zh/blog/release/console-2.7.1/) 与 [Console 2.7.0 发布说明](https://silo.pgsty.com/zh/blog/release/console-2.7.0/)。
+Console 2.8.0 保存 API 设置时只写入改动项，修复了 Windows 深层路径的对象下载，并让长文件名在对象详情标题中正确显示。内嵌前端已按锁定 DOMPurify 3.5.1 的 Yarn 依赖清单重新构建。[变更日志](CHANGELOG.md#release-v280) · [GitHub 发布状态与制品](https://github.com/pgsty/silo-console/releases)。
 
-**2.7.2** 使用 **Go 1.27.4**、**silo-pkg v3.16.1** 与 **mcli 20261112 正式版**。
-MC 的 `RELEASE.2026-11-12T00-00-00Z` 是日历标签，Go 用伪版本
-`v0.0.0-20261111180825-a37a9f054fba` 表示其准确发布提交。
-保留 `github.com/minio/mc` 导入路径，通过 replace 选择 `github.com/pgsty/mc` 的正式源码；
-这不是发布前快照或浮动分支。精确提交、伪版本与标签见[发布依赖记录](hack/deps-release.json)。
-Console v2.6.0 的[历史依赖记录](https://github.com/pgsty/silo-console/blob/v2.6.0/hack/deps-release.json)
-仍为 silo-pkg v3.15.2 与 mcli 20261026。上游 SDK 继续固定为
-`v7.4.2-0.20261025165926-320af050c445`，修复删除桶复制配置时误将 HTTP 204 当作失败的问题。
+本版使用 Go 1.27.4 和 silo-pkg v3.17.0。MC replacement 选择 `v0.0.0-20261205115855-81296ef3fe79`，对应 mcli 20261206 日历标签指向的 main 提交。上游 minio-go SDK 固定为 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
 
 Console v2.6.0 已加入目录与存储桶用量扫描、按需刷新、持久化后台任务、数据新鲜度元数据和保留版本统计，
 并强化存储桶数值校验、配额与复制处理、锁定桶版本控制检查，以及不同宽度和字体下的表格布局。
@@ -84,7 +76,7 @@ make console
 CONSOLE_MINIO_SERVER=http://127.0.0.1:9000 ./console server
 ```
 
-保留的 Go 模块路径没有 `/v2` 后缀。当前 v2.7.2 源码的依赖与 replacement 见 [Embedding.md](docs/Embedding.md) 和[英文 README](README.md#status-and-compatibility)。嵌入时使用所选提交的 Go 伪版本，并显式复制 MC replacement；Go 不会继承依赖的替换配置。共享代码直接使用 `github.com/pgsty/silo-pkg/v3`；经 `minio/colorjson` 引入的间接 `minio/pkg/v3` 保持独立，不替换为 silo-pkg。
+保留的 Go 模块路径没有 `/v2` 后缀。当前 v2.8.0 源码的依赖与 replacement 见 [Embedding.md](docs/Embedding.md) 和[英文 README](README.md#status-and-compatibility)。嵌入时使用所选提交的 Go 伪版本，并显式复制 MC replacement；Go 不会继承依赖的替换配置。共享代码直接使用 `github.com/pgsty/silo-pkg/v3`；经 `minio/colorjson` 引入的间接 `minio/pkg/v3` 保持独立，不替换为 silo-pkg。
 
 前端开发见 [DEVELOPMENT.md](DEVELOPMENT.md) 与 [web-app/README.md](web-app/README.md)。工具链及 TLS 兼容细节、功能截图和维护范围见[英文 README](README.md)。
 
