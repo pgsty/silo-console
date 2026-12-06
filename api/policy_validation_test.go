@@ -85,8 +85,17 @@ func TestPolicyWriteValidationPreservesStrictAdminRules(t *testing.T) {
 			wantErr:  true,
 		},
 		{
-			name:     "resource-scoped wildcard admin action with KMS resource",
+			name:     "wildcard admin action accepts valid KMS key resource",
 			document: `{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["admin:*"],"Resource":["arn:minio:kms:::key"]}]}`,
+		},
+		{
+			name:     "wildcard admin action rejects invalid KMS key resource",
+			document: `{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["admin:*"],"Resource":["arn:minio:kms:::key/sub"]}]}`,
+			wantErr:  true,
+		},
+		{
+			name:     "wildcard admin action rejects bare KMS ARN",
+			document: `{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["admin:*"],"Resource":["arn:minio:kms:::"]}]}`,
 			wantErr:  true,
 		},
 		{

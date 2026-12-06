@@ -1,20 +1,47 @@
 # Changelog
 
+## Release v2.8.1
+
+- Honor Go's default TLS key exchange groups on the inbound HTTPS Console
+  listener (`X25519MLKEM768` by default under Go 1.27.4, honoring
+  `GODEBUG=tlsmlkem=0` and `GODEBUG=tlssecpmlkem=0`), matching the SILO S3 API
+  listener and outbound Console connections.
+  ([#104](https://github.com/pgsty/silo-console/pull/104))
+- Size Buckets table columns to the available container width rather than the
+  full viewport, reserve font-relative numeric width for sorted Objects and
+  Current size columns, and keep scrollbar gutters stable across table headers
+  and bodies. ([#98](https://github.com/pgsty/silo-console/pull/98))
+- Retain the opening modal dialog instance through an immediate Escape
+  dismissal during the opening layout commit, preventing business dialogs from
+  unmounting and remounting while preserving exit fade and focus restoration.
+- Rebuild the embedded frontend with these UI fixes. The coordinated release
+  targets silo-pkg v3.17.2 and mcli 20261207.
+
 ## Release v2.8.0
 
+The public image `docker.io/pgsty/silo-console:v2.8.0` contains Linux amd64
+and arm64 manifests. Its index digest is
+`sha256:1aec74ac97b8c5f6b574fefc93c4427ef985b2ad388745e401943d57f3d16205`.
+On December 6, 2026 the GitHub binary release was still a draft.
+[Tagged source](https://github.com/pgsty/silo-console/tree/4d0ca60d3c2429db0a673f02cbe7c505e09d8a34)
 - Save only changed, supported API settings. Updating the replication worker
   limit or another setting preserves the CORS allowlist and environment
-  overrides.
+  overrides. ([#92](https://github.com/pgsty/silo-console/issues/92),
+  [#94](https://github.com/pgsty/silo-console/pull/94))
 - On Windows, downloads from deep prefixes use the selected object and version
   and honor the filename entered in the rename dialog. Long names fit the
   Object details header on desktop and mobile. Hover over the title to see
-  the full name. ([SILO #367](https://github.com/pgsty/silo/issues/367))
+  the full name. ([#91](https://github.com/pgsty/silo-console/pull/91),
+  [#96](https://github.com/pgsty/silo-console/pull/96),
+  [SILO #367](https://github.com/pgsty/silo/issues/367))
 - Keep environment-controlled LDAP and OpenID fields aligned with their
   tooltips at narrow widths and retain keyboard access to the indicators.
+  ([#93](https://github.com/pgsty/silo-console/issues/93),
+  [#94](https://github.com/pgsty/silo-console/pull/94))
 - Rebuild the embedded frontend from the lockfile with DOMPurify 3.5.1 and
-  the updated router.
-  Use silo-pkg v3.17.0, the mcli 20261206 source commit and the verified
-  upstream minio-go revision for uploads.
+  React Router 7.18.7. Use silo-pkg v3.17.0, mcli source commit `81296ef3`
+  and the verified upstream minio-go revision for uploads.
+  ([#99](https://github.com/pgsty/silo-console/pull/99))
 
 ## Release v2.7.2
 

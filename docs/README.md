@@ -1,6 +1,6 @@
 # Docs
 
-These pages describe the Console v2.8.0 source.
+These pages describe the Console v2.8.1 source.
 Published binaries, packages and release status are available on
 [GitHub Releases](https://github.com/pgsty/silo-console/releases).
 See [CHANGELOG.md](../CHANGELOG.md) and the

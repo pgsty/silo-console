@@ -16,6 +16,7 @@ Copy your `public.crt` and `private.key` to `~/.console/certs`, then:
 ```
 
 For advanced users, `console` has support for multiple certificates to service clients through multiple domains.
+Both the inbound HTTPS Console listener and outbound Console HTTPS clients use Go's default TLS key exchange groups (including `X25519MLKEM768` under Go 1.27.4); `GODEBUG=tlsmlkem=0` or `GODEBUG=tlssecpmlkem=0` adjusts key exchange groups without disabling certificate verification.
 
 Following tree structure is expected for supporting multiple domains:
 

@@ -34,20 +34,25 @@
 > sponsored by MinIO, Inc. The MinIO name is used only to identify the upstream
 > project and compatibility lineage.
 
-## SILO Console 2.8.0
+## SILO Console 2.8.1
 
-Console 2.8.0 preserves unrelated API settings on save, handles downloads
-from deep Windows paths and fits long object names in the details header.
-The embedded frontend was rebuilt with DOMPurify 3.5.1 in the Yarn lockfile. See the changelog for
-changes and GitHub Releases for publication status.
-[Changelog](CHANGELOG.md#release-v280) · [GitHub Releases](https://github.com/pgsty/silo-console/releases).
+Console 2.8.1 honors Go's default TLS key exchange groups on the inbound HTTPS
+Console listener, sizes Buckets table columns to the available container width
+with stable scrollbar gutters, retains opening modal dialogs through early
+Escape dismissal, preserves unrelated API settings on save, handles downloads
+from deep Windows paths, and fits long object names in the details header.
+The embedded frontend is rebuilt reproducibly with DOMPurify 3.5.1 and React
+Router 7.18.7 in the Yarn lockfile. See the changelog for changes and GitHub
+Releases for publication status.
+[Changelog](CHANGELOG.md#release-v281) · [GitHub Releases](https://github.com/pgsty/silo-console/releases).
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-Console 2.8.0 uses Go 1.27.4 and silo-pkg v3.17.0. The MC replacement selects
-`v0.0.0-20261205115855-81296ef3fe79`, the main-branch source commit at the
-mcli 20261206 calendar tag. The maintained SDK selection is the upstream
-minio-go revision `v7.4.2-0.20261201125331-e5ff8843d678`.
+Console 2.8.1 uses Go 1.27.4 and silo-pkg v3.17.2. The MC replacement selects
+`v0.0.0-20261206150103-85e84355259c`, the `pgsty/mc` calendar release
+`RELEASE.2026-12-07T00-00-00Z` recorded in `hack/deps-release.json`. The maintained SDK
+selection is the upstream minio-go revision
+`v7.4.2-0.20261201125331-e5ff8843d678`.
 [Dependency record](hack/deps-release.json).
 
 Console v2.6.0 added folder and bucket usage scans with on-demand refresh, durable
@@ -59,11 +64,12 @@ in `go.mod`; existing policy semantics and output compatibility selections remai
 See [GitHub Releases](https://github.com/pgsty/silo-console/releases) for publication
 status and artifacts, and [CHANGELOG.md](CHANGELOG.md#release-v272) for 2.7.2 and 2.7.1 changes.
 
-SILO Server 20261109 embeds Console v2.7.0 (`4e91ae506e70`); historical Server
-20261026 embeds Console v2.5.1 (including the IAM cache repair required by
-policy **Reset to default**). Updating standalone Console does not replace an
-older Server's embedded Console; upgrade SILO Server to coordinate both
-components. See the [20261109 coordinated release notes](https://silo.pgsty.com/blog/release/silo-20261109/).
+SILO Server 20261207 embeds Console v2.8.1; Server 20261112 embeds Console
+v2.7.2 (`0e7953ff59c4`); Server 20261109 embeds Console v2.7.0 (`4e91ae506e70`);
+and Server 20261026 embeds Console v2.5.1 (including the IAM cache repair
+required by policy **Reset to default**). Updating standalone Console does not
+replace an older Server's embedded Console; upgrade SILO Server to coordinate
+both components. See the [20261207 coordinated release notes](https://silo.pgsty.com/release/silo-20261207/).
 
 ## Overview
 
@@ -226,15 +232,15 @@ and resolves `github.com/minio/minio-go/v7` upstream. The maintained mc source
 keeps the compatibility module path `github.com/minio/mc` and lives in
 `pgsty/mc`. Console pins an immutable Go pseudo-version: either a published
 calendar release or a commit accepted on main with successful CI. The current
-selection is the validated mc commit `81296ef3fe79` recorded as
-`source_commit` in `hack/deps-release.json`. An embedding server must
+selection is `RELEASE.2026-12-07T00-00-00Z` (`85e84355259c`) recorded as
+`calendar_release` in `hack/deps-release.json`. An embedding server must
 copy this replacement because Go ignores replacements declared by dependency
 modules:
 
 <!-- silo-replacements:begin -->
 ```go
 replace (
-	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261205115855-81296ef3fe79
+	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261206150103-85e84355259c
 )
 ```
 <!-- silo-replacements:end -->
@@ -287,12 +293,12 @@ previously trusted connections; unset inherited values to restore Keychain
 trust. Certificates in the configured `CAs` directory remain additive to the
 selected root pool.
 
-Outbound identity-provider, SILO/STS, and other HTTP connections use Go's default
-key exchanges. `GODEBUG=tlsmlkem=0` affects those defaults without disabling
-certificate verification; it does not disable ML-DSA signatures.
-`GODEBUG=tlssecpmlkem=0` disables only the SecP hybrids and retains X25519MLKEM768.
-Console's HTTPS listener explicitly uses P-256 and is unaffected by the hybrid-curve override
-change. See the [Go release notes](https://go.dev/doc/go1.27).
+Both Console's inbound HTTPS listener and its outbound identity-provider,
+SILO/STS, and other HTTP connections use Go's default key exchanges.
+`GODEBUG=tlsmlkem=0` disables the default hybrid key exchanges across both
+inbound and outbound TLS without disabling certificate verification; it does not
+disable ML-DSA signatures. `GODEBUG=tlssecpmlkem=0` disables only the SecP
+hybrids and retains X25519MLKEM768. See the [Go release notes](https://go.dev/doc/go1.27).
 
 ## Quick Start
 
