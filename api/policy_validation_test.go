@@ -223,6 +223,8 @@ func TestBucketPolicyWriteValidationRejectsUnknownFields(t *testing.T) {
 		{name: "principal unknown key", doc: `{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"],"Service":["ec2.amazonaws.com"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::bucktest1/*"]}]}`},
 		{name: "principal empty object", doc: `{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::bucktest1/*"]}]}`},
 		{name: "statement unsupported NotPrincipal", doc: `{"Version":"2012-10-17","Statement":[{"Effect":"Deny","Principal":{"AWS":["*"]},"NotPrincipal":{"AWS":["arn:aws:iam::123456789012:root"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::bucktest1/*"]}]}`},
+		{name: "ambiguous wildcard resource", doc: `{"Version":"2012-10-17","Statement":[{"Effect":"Deny","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["*bucktest1*"]}]}`},
+		{name: "unsupported NotAction", doc: `{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"NotAction":["admin:CreateUser"],"Resource":["arn:aws:s3:::bucktest1/*"]}]}`},
 	}
 
 	for _, tc := range invalidBucketDocs {

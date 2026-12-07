@@ -11,21 +11,20 @@
     {
       "selection": "direct",
       "import": "github.com/pgsty/silo-pkg/v3",
-      "version": "v3.17.2",
+      "version": "v3.17.3",
       "kind": "module_tag",
-      "tag": "v3.17.2",
-      "commit": "188b852d1b557ae57dcc3263227ec49bab9fe2cb",
+      "tag": "v3.17.3",
+      "commit": "69d06355f82ba891824278f25721edfa9e29d69f",
       "repository": "pgsty/silo-pkg"
     },
     {
       "selection": "replace",
       "import": "github.com/minio/mc",
       "replacement": "github.com/pgsty/mc",
-      "version": "v0.0.0-20261206150103-85e84355259c",
-      "kind": "calendar_release",
-      "commit": "85e84355259c0c6bd3993d3b108a5922f21d7dbf",
-      "repository": "pgsty/mc",
-      "tag": "RELEASE.2026-12-07T00-00-00Z"
+      "version": "v0.0.0-20261206235548-3713ca1e713e",
+      "kind": "source_commit",
+      "commit": "3713ca1e713edd143c588bc6d97167fe07b00e99",
+      "repository": "pgsty/mc"
     }
   ]
 }

@@ -1,16 +1,16 @@
 # Embedding Console in a SILO server
 
-The current Console source uses Go 1.27.4, silo-pkg v3.17.2 and upstream
+The current Console source uses Go 1.27.4, silo-pkg v3.17.3 and upstream
 minio-go `v7.4.2-0.20261201125331-e5ff8843d678`. The module selects
 `golang.org/x/net v0.63.0` and `golang.org/x/crypto v0.59.0`. Copy the README
 replacement block from the Console revision being embedded.
 
-The mcli calendar tag `RELEASE.2026-12-07T00-00-00Z` points to
-`85e84355259c0c6bd3993d3b108a5922f21d7dbf`, selected by Go as
-`v0.0.0-20261206150103-85e84355259c`. The dependency record uses
-`calendar_release` (update `go.mod`, `hack/deps-release.json`, and the README
+The mcli main commit `3713ca1e713edd143c588bc6d97167fe07b00e99` (for
+`RELEASE.2026-12-07T07-00-00Z`) is selected by Go as
+`v0.0.0-20261206235548-3713ca1e713e`. The dependency record uses
+`source_commit` (update `go.mod`, `hack/deps-release.json`, and the README
 replacement block together when advancing to a newer mc revision). Console
-2.8.1 selects silo-pkg v3.17.2 (`188b852d1b557ae57dcc3263227ec49bab9fe2cb`).
+2.8.2 selects silo-pkg v3.17.3 (`69d06355f82ba891824278f25721edfa9e29d69f`).
 [Dependency record](../hack/deps-release.json).
 
 Console v2.7.2 used silo-pkg v3.16.1 and mcli 20261112.
@@ -42,7 +42,7 @@ that one directive from the authoritative README block between the
 
 | Module graph | Status |
 | :-- | :-- |
-| The single `pgsty/mc` replacement from the README | Supported. `downstream-embedder-compat` builds a minimal embedder from the published block and checks both the replacement and the inherited `pgsty/silo-pkg` v3.17.2 requirement |
+| The single `pgsty/mc` replacement from the README | Supported. `downstream-embedder-compat` builds a minimal embedder from the published block and checks both the replacement and the inherited `pgsty/silo-pkg` v3.17.3 requirement |
 | No mc replacement | Best-effort compatibility probe, tested by the non-blocking `upstream-pkg-compat` job; this is not the released SILO graph and does not constrain maintained dependency versions |
 | The retired `minio/pkg => silo-pkg` or `minio-go => silo-go` replacements | Unsupported. silo-pkg v3.13.0 and later own `github.com/pgsty/silo-pkg/v3`, and minio-go now resolves upstream |
 
@@ -65,7 +65,7 @@ compile. `minio-go` is the explicit exception and resolves upstream by policy.
 
 This Console line has completed the migration described by silo-pkg v3.13.0:
 its source imports `github.com/pgsty/silo-pkg/v3`, and `go.mod` requires the
-current v3.17.2 release directly. A SILO server adopting this Console revision must make the same source
+current v3.17.3 release directly. A SILO server adopting this Console revision must make the same source
 import migration. Keeping old `github.com/minio/pkg/v3`
 imports while replacing that path with silo-pkg v3.13.0 or later produces
 `used for two different module paths`. Update the embedding server's imports

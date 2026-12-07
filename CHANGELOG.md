@@ -1,5 +1,14 @@
 # Changelog
 
+## Release v2.8.2
+
+- Enforce strict resource and `NotAction` validation on custom bucket policy
+  writes via `BucketPolicy.ValidateStrict`, rejecting ambiguous unqualified
+  wildcard resources and unsupported non-S3 `NotAction` entries while retaining
+  compatibility loading for existing stored policies.
+- Rebuild the embedded frontend (`2.8.2`) and update the coordinated dependency
+  graph to silo-pkg v3.17.3 and mcli 20261207070000 (`3713ca1e713e`).
+
 ## Release v2.8.1
 
 - Honor Go's default TLS key exchange groups on the inbound HTTPS Console
