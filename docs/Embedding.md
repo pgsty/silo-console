@@ -1,6 +1,6 @@
 # Embedding Console in a SILO server
 
-The current Console source uses Go 1.27.4, silo-pkg v3.17.3 and upstream
+The current Console source uses Go 1.27.5, silo-pkg v3.17.3 and upstream
 minio-go `v7.4.2-0.20261201125331-e5ff8843d678`. The module selects
 `golang.org/x/net v0.63.0` and `golang.org/x/crypto v0.59.0`. Copy the README
 replacement block from the Console revision being embedded.

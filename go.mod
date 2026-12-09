@@ -1,6 +1,6 @@
 module github.com/minio/console
 
-go 1.27.4
+go 1.27.5
 
 tool github.com/go-swagger/go-swagger/cmd/swagger
 
@@ -64,9 +64,9 @@ require (
 	github.com/stretchr/testify v1.12.1
 	github.com/unrolled/secure v1.18.0
 	// Includes the GO-2026-5932 openpgp carve-out fix.
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.60.0
 	// Includes the GO-2026-6860 and GO-2026-6866 HTML parser fixes.
-	golang.org/x/net v0.63.0
+	golang.org/x/net v0.64.0
 	golang.org/x/oauth2 v0.38.0
 )
 
