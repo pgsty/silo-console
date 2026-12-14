@@ -338,6 +338,23 @@ for (const width of [1440, 390]) {
   });
 }
 
+async function waitForBucketLayout(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    // A resize can start a sidebar transition that changes the space for buckets.
+    await new Promise(requestAnimationFrame);
+    const sidebar = document.querySelector(".menuBox");
+    const transitions = (sidebar?.getAnimations() ?? []).filter(
+      (animation) => animation instanceof CSSTransition,
+    );
+    await Promise.allSettled(
+      transitions.map((transition) => transition.finished),
+    );
+    // Let ResizeObserver publish the final table width.
+    await new Promise(requestAnimationFrame);
+  });
+}
+
 test("Objects fits beside the expanded sidebar while bucket rows scroll", async ({
   page,
 }) => {
@@ -360,6 +377,7 @@ test("Objects fits beside the expanded sidebar while bucket rows scroll", async 
     }
     await expect(header).toHaveAttribute("aria-sort", "descending");
     await expect(header.locator("svg")).toBeVisible();
+    await waitForBucketLayout(page);
     expect(
       await header
         .locator(".sortLabel")
@@ -370,12 +388,21 @@ test("Objects fits beside the expanded sidebar while bucket rows scroll", async 
         .getByRole("rowgroup")
         .evaluate((el) => el.scrollHeight > el.clientHeight),
     ).toBe(true);
+    // Compare the same frame, including only the columns visible at this width.
     const row = table.locator(".bucketRow").first();
-    const edges = (cells: Element[]) =>
-      cells.map((el) => el.getBoundingClientRect().left);
-    expect(await table.getByRole("columnheader").evaluateAll(edges)).toEqual(
-      await row.getByRole("cell").evaluateAll(edges),
-    );
+    const edges = await table
+      .getByRole("columnheader")
+      .or(row.getByRole("cell"))
+      .evaluateAll((cells) => {
+        const header: number[] = [];
+        const body: number[] = [];
+        for (const cell of cells) {
+          const offsets = cell.closest(".bucketRow") ? body : header;
+          offsets.push(cell.getBoundingClientRect().left);
+        }
+        return { header, body };
+      });
+    expect(edges.header).toEqual(edges.body);
   }
   await page.setViewportSize({ width: 700, height: 800 });
   await expect(header).toBeHidden();
@@ -670,6 +697,7 @@ test("compact cards persist across navigation and fit every target width", async
       await page.evaluate(() => localStorage.getItem("sidebarOpen")),
     ).toBeNull();
     await expect(page.locator(".bucket-card")).toHaveCount(3);
+    await waitForBucketLayout(page);
     for (const card of await page.locator(".bucket-card").all()) {
       await expect(card).toContainText("Updated");
       await expect(
