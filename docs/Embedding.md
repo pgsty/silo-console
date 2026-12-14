@@ -2,7 +2,7 @@
 
 The current Console source uses Go 1.27.5, silo-pkg v3.17.3 and upstream
 minio-go `v7.4.2-0.20261201125331-e5ff8843d678`. The module selects
-`golang.org/x/net v0.63.0` and `golang.org/x/crypto v0.59.0`. Copy the README
+`golang.org/x/net v0.64.0` and `golang.org/x/crypto v0.60.0`. Copy the README
 replacement block from the Console revision being embedded.
 
 The mcli main commit `3713ca1e713edd143c588bc6d97167fe07b00e99` (for
