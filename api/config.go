@@ -118,6 +118,12 @@ func ApplyGlobalRootCAs() {
 // server to the console.
 type MinIOConfig struct {
 	OpenIDProviders oauth2.OpenIDPCfg
+
+	// BeginLDAPLogin optionally associates a browser address with an embedded
+	// LDAP login. Set only for the server's own loopback endpoint at startup.
+	// The hook may add headers to the private request copy. Its optional
+	// cleanup runs when the round trip ends, including on transport errors.
+	BeginLDAPLogin func(clientIP string, header http.Header) func()
 }
 
 // GlobalMinIOConfig is the global application configuration passed in from the
