@@ -7,7 +7,12 @@
       "Resource": ["arn:aws:s3:::*"]
     },
     {
-      "Action": ["s3:PutObjectTagging", "s3:DeleteObjectTagging"],
+      "Action": [
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging",
+        "s3:DeleteObjectTagging",
+        "s3:DeleteObjectVersionTagging"
+      ],
       "Effect": "Deny",
       "Sid": "Deny_Tagging_Actions",
       "Resource": ["arn:aws:s3:::*"]
