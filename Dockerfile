@@ -1,5 +1,5 @@
 # Build images are reviewed immutable inputs; Dependabot proposes digest updates.
-FROM node:24.22.1-bookworm@sha256:6449e19d8184d84062525b6a7524def03146c2cb04a7f08b076680d0e8e4240a AS uilayer
+FROM node:24.24.0-bookworm@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624 AS uilayer
 WORKDIR /app
 RUN corepack enable
 COPY web-app/package.json web-app/yarn.lock web-app/.yarnrc.yml ./
@@ -13,7 +13,7 @@ RUN yarn build && ./optimize-embed.sh
 FROM scratch AS web-assets
 COPY --from=uilayer /app/build /build
 
-FROM golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS golayer
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS golayer
 WORKDIR /console
 COPY go.mod go.sum ./
 RUN go mod download
@@ -38,7 +38,7 @@ RUN release_version="${build_release_version:-${build_version#v}}"; \
 # spills large multipart uploads to /tmp. The bundle is architecture-neutral,
 # so it is built once on the builder platform, with the same blocklist as the
 # pgsty/silo and pgsty/mc images.
-FROM --platform=$BUILDPLATFORM registry.access.redhat.com/ubi9/ubi:latest@sha256:8b212f75a0e5a156ac28b1c5c030d2e8a07715254e19d522286118279399af81 AS certs
+FROM --platform=$BUILDPLATFORM registry.access.redhat.com/ubi9/ubi:latest@sha256:27cd4d7a9fb967d498008b5d1691b4d867d2c391d5e1a55bdfd36c8b3164a83b AS certs
 # Native root blocklist mitigation: https://access.redhat.com/security/vulnerabilities/RHSB-2026-012
 RUN dnf -y install ca-certificates && \
     if [ -d /etc/pki/ca-trust/source/blocklist ]; then \
