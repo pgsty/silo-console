@@ -10,7 +10,7 @@ SILO 对象存储的 Web 管理控制台，由 Pigsty 社区维护。前端使�
 
 ## SILO Console 2.8.5
 
-当列举对象比扫描时间片更慢时，后台任务可以继续处理刚返回的一页数据，按完整对象版本组保存进度。总扫描时限和数据库结构不变。[变更日志](CHANGELOG.md#release-v284) · [发布状态与制品](https://github.com/pgsty/silo-console/releases)
+当列举对象比扫描时间片更慢时，后台任务可以继续处理刚返回的一页数据，按完整对象版本组保存进度。总扫描时限和数据库结构不变。[变更日志](CHANGELOG.md#release-v285) · [下载 v2.8.5](https://github.com/pgsty/silo-console/releases/tag/v2.8.5)
 
 本版使用 Go 1.27.5 和 silo-pkg v3.17.5。MC replacement 固定为 `v0.0.0-20261215195441-7b509c194670`，对应 mcli `RELEASE.2026-12-16T00-00-00Z` 的源码提交 `7b509c194670952f3635c6a5985f3d2368388a0b`。上游 minio-go SDK 保持在 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
 
@@ -20,7 +20,7 @@ Go 安全依赖图同步采用 `go.mod` 中修复后的 x/crypto 与 x/net 版�
 发布状态与制品见 [GitHub Releases](https://github.com/pgsty/silo-console/releases)，
 2.7.2 与 2.7.1 变化见 [CHANGELOG.md](CHANGELOG.md#release-v272)。
 
-SILO Server 20261216000000 计划内嵌 Console v2.8.5。Server 20261207070000 内嵌 Console v2.8.2。Server 20261112 内嵌 Console v2.7.2（`0e7953ff59c4`）；Server 20261109 内嵌 Console v2.7.0（`4e91ae506e70`）；历史版本 Server 20261026 内嵌 Console v2.5.1（含策略“恢复默认”所需的 IAM 缓存修复）。
+SILO Server 20261216000000 内嵌 Console v2.8.5。Server 20261207070000 内嵌 Console v2.8.2。Server 20261112 内嵌 Console v2.7.2（`0e7953ff59c4`）；Server 20261109 内嵌 Console v2.7.0（`4e91ae506e70`）；历史版本 Server 20261026 内嵌 Console v2.5.1（含策略“恢复默认”所需的 IAM 缓存修复）。
 单独更新独立版 Console 不会替换旧版 Server 的内嵌 Console；升级 SILO Server 可同步更新内嵌界面与服务端行为。
 详见 [SILO 发行列表](https://github.com/pgsty/silo/releases)和[公开版本矩阵](https://silo.pgsty.com/zh/compatibility/versions/)。
 

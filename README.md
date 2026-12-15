@@ -39,7 +39,7 @@
 Bucket usage scans now make progress when a listing takes longer than the
 worker time slice. The worker can process a late page before yielding.
 The total scan timeout and database schema are unchanged.
-[Changelog](CHANGELOG.md#release-v284) · [Publication status and artifacts](https://github.com/pgsty/silo-console/releases)
+[Changelog](CHANGELOG.md#release-v285) · [v2.8.5 downloads](https://github.com/pgsty/silo-console/releases/tag/v2.8.5)
 
 [English](README.md) · [简体中文](README_ZH.md)
 
@@ -59,7 +59,7 @@ in `go.mod`; existing policy semantics and output compatibility selections remai
 See [GitHub Releases](https://github.com/pgsty/silo-console/releases) for publication
 status and artifacts, and [CHANGELOG.md](CHANGELOG.md#release-v272) for 2.7.2 and 2.7.1 changes.
 
-SILO Server 20261216000000 targets Console v2.8.5. Server 20261207070000
+SILO Server 20261216000000 embeds Console v2.8.5. Server 20261207070000
 embeds Console v2.8.2. Server 20261112 embeds Console
 v2.7.2 (`0e7953ff59c4`); Server 20261109 embeds Console v2.7.0 (`4e91ae506e70`);
 and Server 20261026 embeds Console v2.5.1 (including the IAM cache repair
