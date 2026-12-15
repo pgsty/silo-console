@@ -295,3 +295,96 @@ func TestShutdownDuringADatabaseWriteStillRequeues(t *testing.T) {
 		t.Fatalf("a scan failure was not recorded: %+v %v", record, err)
 	}
 }
+
+// A server returning a full first page after the slice elapsed used to
+// require one listing and a database lease per key in that page.
+func TestScanBurstAfterSlowFirstPage(t *testing.T) {
+	s := integrationStore(t)
+	c := scanBudgetConfig(t)
+	ctx := t.Context()
+	const bucket = "slow-initial-page"
+	if err := s.Queue(ctx, bucket, true, 0, 0, nil); err != nil {
+		t.Fatal(err)
+	}
+	job, err := s.Claim(ctx, time.Minute)
+	if err != nil {
+		t.Fatal(err)
+	}
+	page := make(chan minio.ObjectInfo, 60)
+	for i := range 30 {
+		key := fmt.Sprintf("k%03d", i)
+		page <- minio.ObjectInfo{Key: key, Size: 7, IsLatest: true}
+		page <- minio.ObjectInfo{Key: key, Size: 2}
+	}
+	close(page)
+	source := listingFunc(func(ctx context.Context, _ string, _ minio.ListObjectsOptions) <-chan minio.ObjectInfo {
+		select {
+		case <-ctx.Done():
+		case <-time.After(c.ScanSlice + 25*time.Millisecond):
+		}
+		return page
+	})
+	if err := s.RunSlice(ctx, source, job, c); err != nil {
+		t.Fatal(err)
+	}
+	saved, err := s.Get(ctx, bucket)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if saved.State != "complete" || saved.LastGood == nil || saved.LastGood.ScannedEntries != 60 ||
+		saved.LastGood.Totals.CurrentBytes != "210" || saved.LastGood.Totals.RetainedBytes != "60" ||
+		saved.LastCompletedAt == nil || saved.LastCompletedAt.Before(saved.RequestedAt) {
+		t.Fatalf("one late page must publish one fresh, complete snapshot: %+v", saved)
+	}
+}
+
+// A late page can end in the middle of one key's history. Drain that
+// history, yield before the next key, then resume without counting it twice.
+func TestScanBurstYieldsAfterWholeKey(t *testing.T) {
+	s := integrationStore(t)
+	c := scanBudgetConfig(t)
+	ctx := t.Context()
+	const bucket = "slow-version-page"
+	if err := s.Queue(ctx, bucket, true, 0, 0, nil); err != nil {
+		t.Fatal(err)
+	}
+	source := listingFunc(func(ctx context.Context, _ string, opts minio.ListObjectsOptions) <-chan minio.ObjectInfo {
+		page := make(chan minio.ObjectInfo, 1002)
+		switch opts.StartAfter {
+		case "":
+			select {
+			case <-ctx.Done():
+			case <-time.After(c.ScanSlice + 25*time.Millisecond):
+			}
+			for i := range 1001 {
+				page <- minio.ObjectInfo{Key: "a", Size: 1, IsLatest: i == 0}
+			}
+		case "a":
+		default:
+			t.Fatalf("unexpected marker %q", opts.StartAfter)
+		}
+		page <- minio.ObjectInfo{Key: "b", Size: 3, IsLatest: true}
+		close(page)
+		return page
+	})
+	for turn := range 2 {
+		job, err := s.Claim(ctx, time.Minute)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if turn == 1 && (job.Checkpoint == nil || job.Checkpoint.LastKey != "a" || job.Checkpoint.Snapshot.ScannedEntries != 1001) {
+			t.Fatalf("split or skipped a version group: %+v", job.Checkpoint)
+		}
+		if err := s.RunSlice(ctx, source, job, c); err != nil {
+			t.Fatal(err)
+		}
+	}
+	saved, err := s.Get(ctx, bucket)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if saved.State != "complete" || saved.LastGood == nil || saved.LastGood.ScannedEntries != 1002 ||
+		saved.LastGood.Totals.CurrentBytes != "4" || saved.LastGood.Totals.RetainedBytes != "1000" {
+		t.Fatalf("wrong totals after resumption: %+v", saved)
+	}
+}
