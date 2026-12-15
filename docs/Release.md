@@ -92,6 +92,12 @@ gh workflow run publish-image.yaml --repo pgsty/silo-console --ref main -f tag=v
 gh workflow run promote-image.yaml --repo pgsty/silo-console --ref main -f tag=vX.Y.Z
 ```
 
+If GitHub publication stops after the image and its SPDX attestation
+have been signed, pass `-f resume_digest=sha256:…` with the original tag to
+`publish-image.yaml`. Use the digest from the original build. The workflow
+checks the published index, signatures and release payloads before attaching
+provenance and the image SBOM. See the [release contract](release-contract.md#publication-on-docker-hub).
+
 The image's signing identity is `publish-image.yaml@refs/heads/main`; the
 original binaries retain `release.yaml@refs/tags/vX.Y.Z`. Image provenance
 records both the packaging workflow commit and the signed release inputs.

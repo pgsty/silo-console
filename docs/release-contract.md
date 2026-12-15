@@ -120,6 +120,13 @@ Promotion requires anonymous access, verifies signatures, provenance and
 SBOM attestations, and checks the current stable GitHub release again
 immediately before advancing `latest`.
 
+If publication stops after signing the image and its SPDX attestation, rerun
+`publish-image.yaml` on `main` with the same tag and its exact `resume_digest`.
+This path skips the build. It checks the signatures, index annotations, both
+anonymous platform pulls, packaged binaries and license files against the
+verified release inputs before completing provenance. Only promote after
+the verification job succeeds. A normal run still refuses to replace a tag.
+
 For an existing signed release, `publish-image.yaml` verifies the published
 checksum bundle and provenance against the original tag and source commit,
 then packages the unchanged Linux binaries and matching legal files. Its image
