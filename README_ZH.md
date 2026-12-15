@@ -12,7 +12,7 @@ SILO 对象存储的 Web 管理控制台，由 Pigsty 社区维护。前端使�
 
 当列举对象比扫描时间片更慢时，后台任务可以继续处理刚返回的一页数据，按完整对象版本组保存进度。总扫描时限和数据库结构不变。[变更日志](CHANGELOG.md#release-v284) · [发布状态与制品](https://github.com/pgsty/silo-console/releases)
 
-本版使用 Go 1.27.5 和 silo-pkg v3.17.5。MC replacement 固定为 `v0.0.0-20261215194244-2ef013b364ca`，对应 mcli `RELEASE.2026-12-16T00-00-00Z` 的源码提交 `2ef013b364ca7afdef74f3196920ad0687d01b9b`。上游 minio-go SDK 保持在 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
+本版使用 Go 1.27.5 和 silo-pkg v3.17.5。MC replacement 固定为 `v0.0.0-20261215195441-7b509c194670`，对应 mcli `RELEASE.2026-12-16T00-00-00Z` 的源码提交 `7b509c194670952f3635c6a5985f3d2368388a0b`。上游 minio-go SDK 保持在 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
 
 Console v2.6.0 已加入目录与存储桶用量扫描、按需刷新、持久化后台任务、数据新鲜度元数据和保留版本统计，
 并强化存储桶数值校验、配额与复制处理、锁定桶版本控制检查，以及不同宽度和字体下的表格布局。

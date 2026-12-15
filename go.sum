@@ -284,8 +284,8 @@ github.com/pandatix/go-abnf v0.5.5/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8
 github.com/pborman/getopt v0.0.0-20170112200414-7148bc3a4c30/go.mod h1:85jBQOZwpVEaDAr341tbn15RS4fCAsIst0qp7i8ex1o=
 github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
 github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
-github.com/pgsty/mc v0.0.0-20261215194244-2ef013b364ca h1:zG1NsUEYkCUfB+ViaX05001faBWW2FPVkSoDOVlu71o=
-github.com/pgsty/mc v0.0.0-20261215194244-2ef013b364ca/go.mod h1:fU8JONqS5oY0neXlyqnbAeBRfI1+VXeksPTj/P04XG8=
+github.com/pgsty/mc v0.0.0-20261215195441-7b509c194670 h1:I79eq8fLTrCxkt6tyAeHJF05j836QCUx+5Hf/oLMkz0=
+github.com/pgsty/mc v0.0.0-20261215195441-7b509c194670/go.mod h1:fU8JONqS5oY0neXlyqnbAeBRfI1+VXeksPTj/P04XG8=
 github.com/pgsty/silo-pkg/v3 v3.17.5 h1:xCFsSraSEMs9f2ZViVSdtsYRIb+20wRHO7iLtoql2hQ=
 github.com/pgsty/silo-pkg/v3 v3.17.5/go.mod h1:X+nDnvOJi8kMatUiQ9s5QxAqAghcIVARObKv0Cz1jKs=
 github.com/philhofer/fwd v1.2.1 h1:UtpS73q8bFgy/yH3gCq8LSNvj5gv/FowNOiWZa7uKwQ=

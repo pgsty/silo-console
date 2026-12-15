@@ -44,8 +44,8 @@ The total scan timeout and database schema are unchanged.
 [English](README.md) · [简体中文](README_ZH.md)
 
 Console 2.8.5 uses Go 1.27.5 and silo-pkg v3.17.5. The MC replacement pins
-`v0.0.0-20261215194244-2ef013b364ca`, the source revision of mcli
-`RELEASE.2026-12-16T00-00-00Z` (`2ef013b364ca7afdef74f3196920ad0687d01b9b`).
+`v0.0.0-20261215195441-7b509c194670`, the source revision of mcli
+`RELEASE.2026-12-16T00-00-00Z` (`7b509c194670952f3635c6a5985f3d2368388a0b`).
 The upstream minio-go SDK remains at
 `v7.4.2-0.20261201125331-e5ff8843d678`.
 [Dependency record](hack/deps-release.json).
@@ -228,7 +228,7 @@ and resolves `github.com/minio/minio-go/v7` upstream. The maintained mc source
 keeps the compatibility module path `github.com/minio/mc` and lives in
 `pgsty/mc`. Console pins an immutable Go pseudo-version: either a published
 calendar release or a commit accepted on main with successful CI. The current
-selection is `2ef013b364ca7afdef74f3196920ad0687d01b9b` (`2ef013b364ca`) recorded as
+selection is `7b509c194670952f3635c6a5985f3d2368388a0b` (`7b509c194670`) recorded as
 `source_commit` in `hack/deps-release.json`. An embedding server must
 copy this replacement because Go ignores replacements declared by dependency
 modules:
@@ -236,7 +236,7 @@ modules:
 <!-- silo-replacements:begin -->
 ```go
 replace (
-	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261215194244-2ef013b364ca
+	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261215195441-7b509c194670
 )
 ```
 <!-- silo-replacements:end -->
