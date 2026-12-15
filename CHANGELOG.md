@@ -1,5 +1,12 @@
 # Changelog
 
+## Release v2.8.5
+
+- Rebuild the embedded frontend and select silo-pkg v3.17.5, mcli
+  20261216000000 (`2ef013b364ca`) and x/crypto v0.62.0.
+- Generate signed GitHub draft assets from the tag. Publish the Docker Hub
+  image from the verified Linux archives only after the release is public.
+
 ## Release v2.8.4
 
 - Let the usage worker finish a late page within a short grace period.

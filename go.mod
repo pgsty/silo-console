@@ -19,7 +19,7 @@ replace github.com/olekukonko/tablewriter => github.com/olekukonko/tablewriter v
 replace github.com/mattn/go-runewidth => github.com/mattn/go-runewidth v0.0.29
 
 // Use Pigsty's maintained mc fork while preserving upstream imports.
-replace github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261215114937-0ae7c5d15b34
+replace github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261215194244-2ef013b364ca
 
 // v22.7.0 does not compile on NetBSD because its unix implementation uses
 // CLOCK_MONOTONIC, which is unavailable there. Keep the last portable release
@@ -58,13 +58,13 @@ require (
 	github.com/minio/selfupdate v0.6.0
 	github.com/minio/websocket v1.6.0
 	github.com/mitchellh/go-homedir v1.1.0
-	github.com/pgsty/silo-pkg/v3 v3.17.4
+	github.com/pgsty/silo-pkg/v3 v3.17.5
 	github.com/rs/xid v1.6.0
 	github.com/secure-io/sio-go v0.3.1
 	github.com/stretchr/testify v1.12.1
 	github.com/unrolled/secure v1.18.0
 	// Includes the GO-2026-5932 openpgp carve-out fix.
-	golang.org/x/crypto v0.61.0
+	golang.org/x/crypto v0.62.0
 	// Includes the GO-2026-6860 and GO-2026-6866 HTML parser fixes.
 	golang.org/x/net v0.65.0
 	golang.org/x/oauth2 v0.38.0
