@@ -34,24 +34,19 @@
 > sponsored by MinIO, Inc. The MinIO name is used only to identify the upstream
 > project and compatibility lineage.
 
-## SILO Console 2.8.2
+## SILO Console 2.8.3
 
-Console 2.8.2 enforces strict wildcard resource and `NotAction` validation on
-custom bucket policy writes via `BucketPolicy.ValidateStrict`, upgrades to
-silo-pkg v3.17.3 and the mcli 20261207070000 revision (`3713ca1e713e`), and
-carries the v2.8.1 TLS key exchange, Buckets table sizing, modal Escape
-handling, API settings save, and deep Windows path download fixes. The embedded
-frontend (`2.8.2`) is rebuilt reproducibly with DOMPurify 3.5.1 and React Router
-7.18.7 in the Yarn lockfile. See the changelog for changes and GitHub Releases
-for publication status.
-[Changelog](CHANGELOG.md#release-v282) · [GitHub Releases](https://github.com/pgsty/silo-console/releases).
+Embedded SILO servers can now associate an LDAP login with the browser
+address. Standalone Console keeps its existing login flow. The embedded
+frontend is built from version `2.8.3`.
+[Changelog](CHANGELOG.md#release-v283) · [Publication status and artifacts](https://github.com/pgsty/silo-console/releases)
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-Console 2.8.2 uses Go 1.27.4 and silo-pkg v3.17.3. The MC replacement selects
-`v0.0.0-20261206235548-3713ca1e713e`, the `pgsty/mc` main commit
-`3713ca1e713edd143c588bc6d97167fe07b00e99` recorded in `hack/deps-release.json`. The maintained SDK
-selection is the upstream minio-go revision
+Console 2.8.3 uses Go 1.27.5 and silo-pkg v3.17.4. The MC replacement pins
+`v0.0.0-20261215041443-3334c2893a50`, the source revision of mcli
+`RELEASE.2026-12-15T07-00-00Z` (`3334c2893a508f03fb036bd8bb07b01b8e1ec589`).
+The upstream minio-go SDK remains at
 `v7.4.2-0.20261201125331-e5ff8843d678`.
 [Dependency record](hack/deps-release.json).
 
@@ -64,7 +59,8 @@ in `go.mod`; existing policy semantics and output compatibility selections remai
 See [GitHub Releases](https://github.com/pgsty/silo-console/releases) for publication
 status and artifacts, and [CHANGELOG.md](CHANGELOG.md#release-v272) for 2.7.2 and 2.7.1 changes.
 
-The SILO Server 20261207070000 candidate selects Console v2.8.2. Server 20261112 embeds Console
+SILO Server 20261215070000 targets Console v2.8.3. Server 20261207070000
+embeds Console v2.8.2. Server 20261112 embeds Console
 v2.7.2 (`0e7953ff59c4`); Server 20261109 embeds Console v2.7.0 (`4e91ae506e70`);
 and Server 20261026 embeds Console v2.5.1 (including the IAM cache repair
 required by policy **Reset to default**). Updating standalone Console does not
@@ -232,7 +228,7 @@ and resolves `github.com/minio/minio-go/v7` upstream. The maintained mc source
 keeps the compatibility module path `github.com/minio/mc` and lives in
 `pgsty/mc`. Console pins an immutable Go pseudo-version: either a published
 calendar release or a commit accepted on main with successful CI. The current
-selection is `3713ca1e713edd143c588bc6d97167fe07b00e99` (`3713ca1e713e`) recorded as
+selection is `3334c2893a508f03fb036bd8bb07b01b8e1ec589` (`3334c2893a50`) recorded as
 `source_commit` in `hack/deps-release.json`. An embedding server must
 copy this replacement because Go ignores replacements declared by dependency
 modules:
@@ -240,7 +236,7 @@ modules:
 <!-- silo-replacements:begin -->
 ```go
 replace (
-	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261206235548-3713ca1e713e
+	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261215041443-3334c2893a50
 )
 ```
 <!-- silo-replacements:end -->

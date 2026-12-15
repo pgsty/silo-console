@@ -8,11 +8,11 @@ SILO 对象存储的 Web 管理控制台，由 Pigsty 社区维护。前端使�
 
 这是从开源 MinIO Console 延续而来的独立项目，与 MinIO, Inc. 无隶属、赞助或背书关系。MinIO 名称用于说明上游来源与兼容谱系。
 
-## SILO Console 2.8.2
+## SILO Console 2.8.3
 
-Console 2.8.2 通过 `BucketPolicy.ValidateStrict` 在自定义存储桶策略写入时严格校验无前缀通配资源与非 S3 `NotAction` 条目，升级依赖至 silo-pkg v3.17.3 与 mcli 20261207070000 源码提交（`3713ca1e713e`），并包含 v2.8.1 的入站 HTTPS TLS 默认密钥交换组、存储桶列表列宽与滚动条留白、弹窗 Escape 防重挂、API 设置保存与 Windows 深层路径下载修复。内嵌前端（`2.8.2`）已按锁定 DOMPurify 3.5.1 与 React Router 7.18.7 的 Yarn 依赖清单可复现构建。[变更日志](CHANGELOG.md#release-v282) · [GitHub 发布状态与制品](https://github.com/pgsty/silo-console/releases)。
+内嵌 Console 的 SILO Server 可以将 LDAP 登录与浏览器地址关联起来。独立部署沿用原来的登录流程。内嵌前端同步更新至 `2.8.3`。[变更日志](CHANGELOG.md#release-v283) · [发布状态与制品](https://github.com/pgsty/silo-console/releases)
 
-本版使用 Go 1.27.4 和 silo-pkg v3.17.3。MC replacement 选择 `v0.0.0-20261206235548-3713ca1e713e`（`hack/deps-release.json` 记录的 `pgsty/mc` 主干提交 `3713ca1e713edd143c588bc6d97167fe07b00e99`）。上游 minio-go SDK 固定为 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
+本版使用 Go 1.27.5 和 silo-pkg v3.17.4。MC replacement 固定为 `v0.0.0-20261215041443-3334c2893a50`，对应 mcli `RELEASE.2026-12-15T07-00-00Z` 的源码提交 `3334c2893a508f03fb036bd8bb07b01b8e1ec589`。上游 minio-go SDK 保持在 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
 
 Console v2.6.0 已加入目录与存储桶用量扫描、按需刷新、持久化后台任务、数据新鲜度元数据和保留版本统计，
 并强化存储桶数值校验、配额与复制处理、锁定桶版本控制检查，以及不同宽度和字体下的表格布局。
@@ -20,7 +20,7 @@ Go 安全依赖图同步采用 `go.mod` 中修复后的 x/crypto 与 x/net 版�
 发布状态与制品见 [GitHub Releases](https://github.com/pgsty/silo-console/releases)，
 2.7.2 与 2.7.1 变化见 [CHANGELOG.md](CHANGELOG.md#release-v272)。
 
-SILO Server 20261207070000 候选版本选用 Console v2.8.2。Server 20261112 内嵌 Console v2.7.2（`0e7953ff59c4`）；Server 20261109 内嵌 Console v2.7.0（`4e91ae506e70`）；历史版本 Server 20261026 内嵌 Console v2.5.1（含策略“恢复默认”所需的 IAM 缓存修复）。
+SILO Server 20261215070000 计划内嵌 Console v2.8.3。Server 20261207070000 内嵌 Console v2.8.2。Server 20261112 内嵌 Console v2.7.2（`0e7953ff59c4`）；Server 20261109 内嵌 Console v2.7.0（`4e91ae506e70`）；历史版本 Server 20261026 内嵌 Console v2.5.1（含策略“恢复默认”所需的 IAM 缓存修复）。
 单独更新独立版 Console 不会替换旧版 Server 的内嵌 Console；升级 SILO Server 可同步更新内嵌界面与服务端行为。
 详见 [SILO 发行列表](https://github.com/pgsty/silo/releases)和[公开版本矩阵](https://silo.pgsty.com/zh/compatibility/versions/)。
 
@@ -76,7 +76,7 @@ make console
 CONSOLE_MINIO_SERVER=http://127.0.0.1:9000 ./console server
 ```
 
-保留的 Go 模块路径没有 `/v2` 后缀。当前 v2.8.2 源码的依赖与 replacement 见 [Embedding.md](docs/Embedding.md) 和[英文 README](README.md#status-and-compatibility)。嵌入时使用所选提交的 Go 伪版本，并显式复制 MC replacement；Go 不会继承依赖的替换配置。共享代码直接使用 `github.com/pgsty/silo-pkg/v3`；经 `minio/colorjson` 引入的间接 `minio/pkg/v3` 保持独立，不替换为 silo-pkg。
+保留的 Go 模块路径没有 `/v2` 后缀。当前 v2.8.3 源码的依赖与 replacement 见 [Embedding.md](docs/Embedding.md) 和[英文 README](README.md#status-and-compatibility)。嵌入时使用所选提交的 Go 伪版本，并显式复制 MC replacement；Go 不会继承依赖的替换配置。共享代码直接使用 `github.com/pgsty/silo-pkg/v3`；经 `minio/colorjson` 引入的间接 `minio/pkg/v3` 保持独立，不替换为 silo-pkg。
 
 前端开发见 [DEVELOPMENT.md](DEVELOPMENT.md) 与 [web-app/README.md](web-app/README.md)。工具链及 TLS 兼容细节、功能截图和维护范围见[英文 README](README.md)。
 

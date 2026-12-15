@@ -1,5 +1,16 @@
 # Changelog
 
+## Release v2.8.3
+
+- Let an embedding SILO server associate LDAP sign-ins with the browser
+  address through an optional hook. Standalone deployments keep their
+  existing login flow.
+- Wait for the sidebar animation to finish before measuring bucket table
+  layouts in browser tests.
+- Rebuild the embedded frontend (`2.8.3`) and align Go 1.27.5, silo-pkg
+  v3.17.4 and mcli 20261215070000 (`3334c2893a50`). Update x/crypto to v0.61.0
+  and x/net to v0.65.0 along with their companion Go modules.
+
 ## Release v2.8.2
 
 - Enforce strict resource and `NotAction` validation on custom bucket policy
