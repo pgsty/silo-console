@@ -34,16 +34,16 @@
 > sponsored by MinIO, Inc. The MinIO name is used only to identify the upstream
 > project and compatibility lineage.
 
-## SILO Console 2.8.3
+## SILO Console 2.8.4
 
-Embedded SILO servers can now associate an LDAP login with the browser
-address. Standalone Console keeps its existing login flow. The embedded
-frontend is built from version `2.8.3`.
-[Changelog](CHANGELOG.md#release-v283) · [Publication status and artifacts](https://github.com/pgsty/silo-console/releases)
+Bucket usage scans now make progress when a listing takes longer than the
+worker time slice. The worker can process a late page before yielding.
+The total scan timeout and database schema are unchanged.
+[Changelog](CHANGELOG.md#release-v284) · [Publication status and artifacts](https://github.com/pgsty/silo-console/releases)
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-Console 2.8.3 uses Go 1.27.5 and silo-pkg v3.17.4. The MC replacement pins
+Console 2.8.4 uses Go 1.27.5 and silo-pkg v3.17.4. The MC replacement pins
 `v0.0.0-20261215114937-0ae7c5d15b34`, the source revision of mcli
 `RELEASE.2026-12-15T07-00-00Z` (`0ae7c5d15b34bd12a2701211a57e5114bc0d957d`).
 The upstream minio-go SDK remains at
@@ -59,7 +59,7 @@ in `go.mod`; existing policy semantics and output compatibility selections remai
 See [GitHub Releases](https://github.com/pgsty/silo-console/releases) for publication
 status and artifacts, and [CHANGELOG.md](CHANGELOG.md#release-v272) for 2.7.2 and 2.7.1 changes.
 
-SILO Server 20261215070000 targets Console v2.8.3. Server 20261207070000
+SILO Server 20261215150000 targets Console v2.8.4. Server 20261207070000
 embeds Console v2.8.2. Server 20261112 embeds Console
 v2.7.2 (`0e7953ff59c4`); Server 20261109 embeds Console v2.7.0 (`4e91ae506e70`);
 and Server 20261026 embeds Console v2.5.1 (including the IAM cache repair

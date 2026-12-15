@@ -10,7 +10,7 @@ The mcli main commit `0ae7c5d15b34bd12a2701211a57e5114bc0d957d` (for
 `v0.0.0-20261215114937-0ae7c5d15b34`. The dependency record uses
 `source_commit` (update `go.mod`, `hack/deps-release.json`, and the README
 replacement block together when advancing to a newer mc revision). Console
-2.8.3 selects silo-pkg v3.17.4 (`eced5150cefd830b390bc607023b99b61860b3ad`).
+2.8.4 selects silo-pkg v3.17.4 (`eced5150cefd830b390bc607023b99b61860b3ad`).
 [Dependency record](../hack/deps-release.json).
 
 Console v2.7.2 used silo-pkg v3.16.1 and mcli 20261112.

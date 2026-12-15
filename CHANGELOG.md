@@ -1,5 +1,12 @@
 # Changelog
 
+## Release v2.8.4
+
+- Let the usage worker finish a late page within a short grace period.
+  It checkpoints whole object histories and shares the existing scan
+  timeout across turns. No database migration or configuration change
+  is required.
+
 ## Release v2.8.3
 
 - Let an embedding SILO server associate LDAP sign-ins with the browser
