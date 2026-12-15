@@ -185,8 +185,8 @@ github.com/jedib0t/go-pretty/v6 v6.9.3 h1:JprieNeffKslmUAk7GTJZcGAhgJxnS0TLi29DC
 github.com/jedib0t/go-pretty/v6 v6.9.3/go.mod h1:rDsMESQ3QyK0VMr1aeq/BErQLPk0tJ+ORkcjMMpnjeg=
 github.com/jessevdk/go-flags v1.6.1 h1:Cvu5U8UGrLay1rZfv/zP7iLpSHGUZ/Ou68T0iX1bBK4=
 github.com/jessevdk/go-flags v1.6.1/go.mod h1:Mk8T1hIAWpOiJiHa9rJASDK2UGWji0EuPGBnNLMooyc=
-github.com/klauspost/compress v1.20.6-0.20261126150947-fd36c55f3dcc h1:prwxYBgVt0Z9E97gA1pCkE5J7W9PKD/posEV6yR0kNI=
-github.com/klauspost/compress v1.20.6-0.20261126150947-fd36c55f3dcc/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
+github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
 github.com/klauspost/cpuid/v2 v2.0.1/go.mod h1:FInQzS24/EEf25PyTYn52gqo7WaD8xa0213Md/qVLRg=
 github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
 github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
@@ -284,9 +284,9 @@ github.com/pandatix/go-abnf v0.5.5/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8
 github.com/pborman/getopt v0.0.0-20170112200414-7148bc3a4c30/go.mod h1:85jBQOZwpVEaDAr341tbn15RS4fCAsIst0qp7i8ex1o=
 github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
 github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
-github.com/pgsty/mc v0.0.0-20261215041443-3334c2893a50 h1:gseVBklBFD1wSHDuP5ICg3wEPHtHnEtbgEkQOoGKwzU=
-github.com/pgsty/mc v0.0.0-20261215041443-3334c2893a50/go.mod h1:DhSQZW1JIIuGavN9+kSicAGxQWWfmDWOyWlbwxgFVIA=
-github.com/pgsty/silo-pkg/v3 v3.17.4 h1:rh/aW0wVcnQEB22xmTHsiP6ddL3W3PghIAM32TC69XQ=
+github.com/pgsty/mc v0.0.0-20261215073737-5e02855c44f8 h1:OXvXmpSJB0tmpDzbtTH56VlYdnnG9Eti3lWSVMDM9UM=
+github.com/pgsty/mc v0.0.0-20261215073737-5e02855c44f8/go.mod h1:btv3AxM5NOwRcv6Fqxqsnpw5UkcgUBJlN1s6DobPsic=
+github.com/pgsty/silo-pkg/v3 v3.17.4 h1:cq1LUT4VoCS7wkcHzN8q7879tVGf5jls704oZpCw0kw=
 github.com/pgsty/silo-pkg/v3 v3.17.4/go.mod h1:/mI6BXE2bOj/xxxnDa1ZDIjA/nM2sGa8DbjhYt9wp2U=
 github.com/philhofer/fwd v1.2.1 h1:UtpS73q8bFgy/yH3gCq8LSNvj5gv/FowNOiWZa7uKwQ=
 github.com/philhofer/fwd v1.2.1/go.mod h1:RqIHx9QI14HlwKwm98g9Re5prTQ6LdeRQn+gXJFxsJM=

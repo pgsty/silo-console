@@ -5,12 +5,12 @@ minio-go `v7.4.2-0.20261201125331-e5ff8843d678`. The module selects
 `golang.org/x/net v0.65.0` and `golang.org/x/crypto v0.61.0`. Copy the README
 replacement block from the Console revision being embedded.
 
-The mcli main commit `3334c2893a508f03fb036bd8bb07b01b8e1ec589` (for
+The mcli main commit `5e02855c44f8cc6e86d5759441873483aaa67dc7` (for
 `RELEASE.2026-12-15T07-00-00Z`) is selected by Go as
-`v0.0.0-20261215041443-3334c2893a50`. The dependency record uses
+`v0.0.0-20261215073737-5e02855c44f8`. The dependency record uses
 `source_commit` (update `go.mod`, `hack/deps-release.json`, and the README
 replacement block together when advancing to a newer mc revision). Console
-2.8.3 selects silo-pkg v3.17.4 (`b7c9429abdbe19b8bc8f36378ca65f7fb383730d`).
+2.8.3 selects silo-pkg v3.17.4 (`7e0e479b7eed8a4a08c37b861bd68e1c7f5a15e5`).
 [Dependency record](../hack/deps-release.json).
 
 Console v2.7.2 used silo-pkg v3.16.1 and mcli 20261112.
