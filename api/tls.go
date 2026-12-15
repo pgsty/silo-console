@@ -37,6 +37,10 @@ type ConsoleTransport struct {
 }
 
 func (t *ConsoleTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	return t.roundTrip(req, nil)
+}
+
+func (t *ConsoleTransport) roundTrip(req *http.Request, begin func(string, http.Header) func()) (*http.Response, error) {
 	forwardedReq := req.Clone(req.Context())
 	forwardedReq.Header = req.Header.Clone()
 	for header := range forwardedReq.Header {
@@ -52,6 +56,11 @@ func (t *ConsoleTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 			forwardedReq.Header = make(http.Header)
 		}
 		forwardedReq.Header.Set(xForwardedFor, clientIP)
+		if begin != nil {
+			if done := begin(clientIP, forwardedReq.Header); done != nil {
+				defer done()
+			}
+		}
 	}
 	return t.Transport.RoundTrip(forwardedReq)
 }
@@ -90,6 +99,39 @@ func GetMinIOHTTPClient(clientIP string) *http.Client {
 	return &http.Client{
 		Transport: PrepareSTSClientTransport(clientIP),
 	}
+}
+
+// ldapLoginClient decorates only the LDAP provider's client. Keep the original
+// client for the signed AssumeRole fallback and keep the endpoint TLS policy.
+func ldapLoginClient(client *http.Client, endpoint string) *http.Client {
+	begin := GlobalMinIOConfig.BeginLDAPLogin
+	if begin == nil || client == nil {
+		return client
+	}
+	transport, ok := client.Transport.(*ConsoleTransport)
+	if !ok || transport == nil {
+		return client
+	}
+
+	login := *client
+	login.Transport = &ldapLoginTransport{transport: transport, endpoint: endpoint, begin: begin}
+	return &login
+}
+
+type ldapLoginTransport struct {
+	transport *ConsoleTransport
+	endpoint  string
+	begin     func(string, http.Header) func()
+}
+
+func (t *ldapLoginTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	// Only the initial POST may carry the hook's headers. Adding them to
+	// ConsoleTransport's private copy keeps them out of redirect requests.
+	if req.Response == nil && req.Method == http.MethodPost && req.URL.String() == t.endpoint &&
+		net.ParseIP(req.URL.Hostname()).IsLoopback() {
+		return t.transport.roundTrip(req, t.begin)
+	}
+	return t.transport.RoundTrip(req)
 }
 
 // PrepareConsoleHTTPClient is retained for compatibility with existing callers;
