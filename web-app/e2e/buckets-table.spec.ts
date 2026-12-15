@@ -116,8 +116,11 @@ test("pending bucket search cannot replace navigation to an object workspace", a
   await page.goto(`${SERVER_ENDPOINT}/buckets`);
   const link = page.getByRole("link", { name: "alpha", exact: true });
   await expect(link).toBeVisible();
-  await page.clock.install();
-  await page.clock.pauseAt(new Date());
+  // Pause before typing. The browser can advance past the runner's current
+  // time while Playwright is delivering the pause command.
+  const now = new Date();
+  await page.clock.install({ time: now });
+  await page.clock.pauseAt(new Date(now.getTime() + 60_000));
   await page.locator("#bucket-search").fill("alpha");
   await link.dispatchEvent("click");
   await expect(page).toHaveURL(`${SERVER_ENDPOINT}/browser/alpha`);
