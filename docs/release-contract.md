@@ -63,9 +63,9 @@ The Go vulnerability gate remains independent.
 
 ## Signatures, SBOMs and provenance
 
-The tag workflow uses Sigstore keyless signing with Cosign **3.1.3** and GitHub's
+The tag workflow uses Sigstore keyless signing with Cosign **3.1.6** and GitHub's
 OIDC identity. It signs checksum manifests and OCI images, publishes SPDX SBOMs
-from Syft **1.51.1** for binaries, packages, source and images, and creates GitHub
+from Syft **1.57.2** for binaries, packages, source and images, and creates GitHub
 build provenance for the checksum manifest and OCI image digest. The source SBOM
 contains the locked Go/JavaScript graph, including development dependencies;
 artifact SBOMs describe what the corresponding binary/package/image scanner can

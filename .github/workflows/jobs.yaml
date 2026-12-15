@@ -188,7 +188,7 @@ jobs:
       - name: Install Syft for release SBOM validation
         uses: anchore/sbom-action/download-syft@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
         with:
-          syft-version: v1.51.1
+          syft-version: v1.57.2
       - name: Build a snapshot and verify every artifact
         run: hack/verify-release-artifacts.sh snapshot
       - name: Compare source container metadata and frontend assets
@@ -219,7 +219,7 @@ jobs:
       - name: Install Syft for release SBOM validation
         uses: anchore/sbom-action/download-syft@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
         with:
-          syft-version: v1.51.1
+          syft-version: v1.57.2
       - name: Rebuild the same commit twice in independent checkouts
         run: hack/check-reproducible.sh
 
