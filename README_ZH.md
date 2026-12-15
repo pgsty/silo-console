@@ -12,7 +12,7 @@ SILO 对象存储的 Web 管理控制台，由 Pigsty 社区维护。前端使�
 
 内嵌 Console 的 SILO Server 可以将 LDAP 登录与浏览器地址关联起来。独立部署沿用原来的登录流程。内嵌前端同步更新至 `2.8.3`。[变更日志](CHANGELOG.md#release-v283) · [发布状态与制品](https://github.com/pgsty/silo-console/releases)
 
-本版使用 Go 1.27.5 和 silo-pkg v3.17.4。MC replacement 固定为 `v0.0.0-20261215083346-c67642307675`，对应 mcli `RELEASE.2026-12-15T07-00-00Z` 的源码提交 `c676423076750d0b82d76891d2fc0e10ac86b172`。上游 minio-go SDK 保持在 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
+本版使用 Go 1.27.5 和 silo-pkg v3.17.4。MC replacement 固定为 `v0.0.0-20261215094940-b6d50f60e6f6`，对应 mcli `RELEASE.2026-12-15T07-00-00Z` 的源码提交 `b6d50f60e6f6660b8d6e9776ca9c03efdac24cdf`。上游 minio-go SDK 保持在 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
 
 Console v2.6.0 已加入目录与存储桶用量扫描、按需刷新、持久化后台任务、数据新鲜度元数据和保留版本统计，
 并强化存储桶数值校验、配额与复制处理、锁定桶版本控制检查，以及不同宽度和字体下的表格布局。

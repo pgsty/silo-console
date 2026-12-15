@@ -14,16 +14,16 @@
       "version": "v3.17.4",
       "kind": "module_tag",
       "tag": "v3.17.4",
-      "commit": "7e0e479b7eed8a4a08c37b861bd68e1c7f5a15e5",
+      "commit": "eced5150cefd830b390bc607023b99b61860b3ad",
       "repository": "pgsty/silo-pkg"
     },
     {
       "selection": "replace",
       "import": "github.com/minio/mc",
       "replacement": "github.com/pgsty/mc",
-      "version": "v0.0.0-20261215083346-c67642307675",
+      "version": "v0.0.0-20261215094940-b6d50f60e6f6",
       "kind": "source_commit",
-      "commit": "c676423076750d0b82d76891d2fc0e10ac86b172",
+      "commit": "b6d50f60e6f6660b8d6e9776ca9c03efdac24cdf",
       "repository": "pgsty/mc"
     }
   ]
