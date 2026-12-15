@@ -8,7 +8,7 @@
 - Wait for the sidebar animation to finish before measuring bucket table
   layouts in browser tests.
 - Rebuild the embedded frontend (`2.8.3`) and align Go 1.27.5, silo-pkg
-  v3.17.4 and mcli 20261215070000 (`b6d50f60e6f6`). Update x/crypto to v0.61.0
+  v3.17.4 and mcli 20261215070000 (`0ae7c5d15b34`). Update x/crypto to v0.61.0
   and x/net to v0.65.0 along with their companion Go modules.
 - Update klauspost/compress to v1.21.0. Build the frontend with Node
   24.24.0 and refresh container digests and release tooling.
