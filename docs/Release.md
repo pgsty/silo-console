@@ -1,18 +1,15 @@
 # Release procedure
 
-This is the checklist for publishing a SILO Console release. Pushing an
-annotated `v*` tag starts `.github/workflows/release.yaml`; the workflow creates
-a draft GitHub release and a versioned candidate image. It does not advance
-`latest`. The maintainer publishes the verified draft; `promote-image.yaml`
-then verifies the current stable release, signatures, SBOM, provenance and
-anonymous image access before promoting that digest to `latest`.
+Pushing a signed `v*` tag starts `.github/workflows/release.yaml`. It creates
+a GitHub draft and verifies the checksums, signatures and provenance.
+After publishing the draft, use the two manual image workflows in order
+to publish the versioned Docker Hub image and promote its digest to `latest`.
 
 The official image is `docker.io/pgsty/silo-console`. Create that public
 Docker Hub repository and configure the Actions secrets `DOCKERHUB_USERNAME`
 and `DOCKERHUB_TOKEN` with push access before running a publishing workflow.
 
-This procedure applies to v2.4.1 and later. Console v2.4.0 was built
-with the earlier workflow. Older assets do not acquire the new verification
+The separate image publication steps apply from v2.8.5. Older assets do not acquire the new verification
 contract retroactively; see [release-contract.md](release-contract.md).
 
 ## 1. Prepare one candidate commit
@@ -50,15 +47,15 @@ Go proxy, the checksum database, and `go.sum`. Library tags must resolve to the
 recorded commit. MC may select either a published calendar release or an
 immutable `source_commit`: that commit must have landed on main, and its latest
 main-push runs of Go, Crosscompile, VulnCheck and Test Release Pipeline must all
-have succeeded. This validates the source embedded by Console without tagging
-or publishing a new standalone mcli release.
+have succeeded. This validates the source embedded by Console even while
+the standalone mcli release is still a draft.
 
 ## 3. Tag and build
 
 Tag the validated commit, not merely the current checkout:
 
 ```sh
-git tag -a vX.Y.Z <candidate-sha> -m "vX.Y.Z"
+git tag -s vX.Y.Z <candidate-sha> -m "vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
@@ -70,43 +67,33 @@ Before GoReleaser runs, the tag workflow checks:
 - that the maintained dependency tags or accepted MC source remain available; and
 - that rebuilding `web-app/build` and `src/version.tsx` produces no diff.
 
-GoReleaser then uploads binaries, archives, packages, checksums, legal files,
-and a **draft** GitHub release. It publishes the multi-platform candidate image
-to `docker.io/pgsty/silo-console` under the release tag. The workflow verifies
-checksum/image signatures, SBOM attestations and provenance before declaring
-the draft ready. Only the separate post-publication workflow advances `latest`.
+GoReleaser uploads archives, packages, SBOMs, checksums and legal files to a
+**draft** GitHub release. The tag workflow skips Docker publication.
 
 ## 4. Review and publish the draft
 
-Review the generated notes and asset list, then publish the draft in GitHub.
-After publication, require `promote-image.yaml` to succeed and verify anonymous
-pulls of both the release tag and `latest`. A published GitHub release alone
-is not proof that image promotion completed.
-
-If GoReleaser fails while uploading assets, the release remains an unpublished
-draft. Delete that partial draft and rerun the tag workflow. The container tags
-for the candidate version may already exist. Retry only while the GitHub
-release is still a draft; the workflow refuses to overwrite a published release.
-`latest` stays at the previous verified release until promotion succeeds.
+Check the generated notes and asset list. Verify the signed checksums and
+exercise the downloaded binaries before publishing the draft in GitHub.
+If an upload fails, retry only while the release is a draft. The workflow
+refuses to overwrite a published release.
 
 ### Publish an image for an existing signed release
 
 `publish-image.yaml` packages the already-published Linux amd64/arm64 binaries
-into the tagged source's scratch image. This is the Docker Hub publication path
-for v2.4.1. It verifies the original checksum signature, GitHub provenance and
+into the tagged source's scratch image. It verifies the original checksum signature, GitHub provenance and
 source commit, checks the binaries and legal files, then signs and attests the
 new image. Binary, package, source and checksum assets retain their original
 bytes and tag. The image SBOM is updated to describe the Docker Hub image;
 an existing versioned image is never overwritten.
 
 ```sh
-gh workflow run publish-image.yaml --repo pgsty/silo-console --ref main -f tag=v2.4.1
+gh workflow run publish-image.yaml --repo pgsty/silo-console --ref main -f tag=vX.Y.Z
 # Wait for successful publication and verification, then promote the same tag.
-gh workflow run promote-image.yaml --repo pgsty/silo-console --ref main -f tag=v2.4.1
+gh workflow run promote-image.yaml --repo pgsty/silo-console --ref main -f tag=vX.Y.Z
 ```
 
 The image's signing identity is `publish-image.yaml@refs/heads/main`; the
-original binaries retain `release.yaml@refs/tags/v2.4.1`. Image provenance
+original binaries retain `release.yaml@refs/tags/vX.Y.Z`. Image provenance
 records both the packaging workflow commit and the signed release inputs.
 See [release-contract.md](release-contract.md) for verification commands.
 
