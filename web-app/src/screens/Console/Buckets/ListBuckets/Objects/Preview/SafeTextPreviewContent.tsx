@@ -5,7 +5,7 @@
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 
-import React, { useMemo, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { List, RowComponentProps, useDynamicRowHeight } from "react-window";
 import styled from "styled-components";
 import { PreviewSurface, PreviewToolbar } from "./previewStyles";
@@ -69,6 +69,15 @@ const SafeTextPreviewContent = ({
   isFullscreen = false,
 }: SafeTextPreviewContentProps) => {
   const [wrap, setWrap] = useState(true);
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  const [scrollElement, setScrollElement] = useState<HTMLElement | null>(null);
+  // Reuse the modal body as the single scroll container instead of nesting a
+  // second one inside the preview surface.
+  useLayoutEffect(() => {
+    setScrollElement(
+      surfaceRef.current?.closest<HTMLElement>(".dialogContent") ?? null,
+    );
+  }, []);
   // Retain the original line endings in text nodes, without normalizing CRLF.
   const lines = useMemo(
     () => content.match(/[^\n]*\n|[^\n]+$/g) || [""],
@@ -79,7 +88,7 @@ const SafeTextPreviewContent = ({
     key: `${wrap}:${content}`,
   });
   return (
-    <>
+    <div ref={surfaceRef} style={{ display: "contents" }}>
       <PreviewToolbar>
         <label>
           <input
@@ -101,9 +110,14 @@ const SafeTextPreviewContent = ({
             rowCount={lines.length}
             rowHeight={wrap ? rowHeight : 20}
             rowProps={{ lines }}
-            style={{
-              height: isFullscreen ? "calc(100vh - 260px)" : "min(60vh, 560px)",
-            }}
+            scrollElement={scrollElement}
+            style={
+              isFullscreen
+                ? { height: "calc(100vh - 260px)" }
+                : scrollElement
+                  ? undefined
+                  : { height: "min(60vh, 560px)" }
+            }
           />
         ) : (
           <div
@@ -128,7 +142,7 @@ const SafeTextPreviewContent = ({
           </div>
         )}
       </TextSurface>
-    </>
+    </div>
   );
 };
 
