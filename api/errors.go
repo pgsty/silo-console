@@ -237,6 +237,11 @@ func ErrorWithContext(ctx context.Context, err ...interface{}) *CodedAPIError {
 				errorCode = 401
 				errorMessage = ErrInvalidSession.Error()
 			}
+			// Admin API argument validation failures are client errors.
+			if madmin.ToErrorResponse(err1).Code == "XMinioAdminInvalidArgument" {
+				errorCode = http.StatusBadRequest
+				errorMessage = err1.Error()
+			}
 			// tiering errors
 			if err1.Error() == ErrRemoteTierExists.Error() {
 				errorCode = 400

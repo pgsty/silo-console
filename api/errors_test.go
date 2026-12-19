@@ -22,6 +22,7 @@ import (
 	"testing"
 
 	"github.com/minio/console/models"
+	"github.com/minio/madmin-go/v3"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -157,4 +158,18 @@ func TestErrorWithContext(t *testing.T) {
 			assert.Equalf(t, tt.want, ErrorWithContext(tt.args.ctx, tt.args.err...), "ErrorWithContext(%v, %v)", tt.args.ctx, tt.args.err)
 		})
 	}
+}
+
+func TestMinIOAdminInvalidArgumentErrorMapping(t *testing.T) {
+	const message = "invalid service account expiration"
+	err := madmin.ErrorResponse{
+		Code:    "XMinioAdminInvalidArgument",
+		Message: message,
+	}
+
+	got := ErrorWithContext(t.Context(), err)
+
+	assert.Equal(t, 400, got.Code)
+	assert.Equal(t, message, got.APIError.Message)
+	assert.Equal(t, message, got.APIError.DetailedMessage)
 }
