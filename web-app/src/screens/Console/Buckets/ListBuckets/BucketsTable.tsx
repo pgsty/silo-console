@@ -6,12 +6,14 @@
 // (at your option) any later version.
 
 import React, { ReactNode, useRef } from "react";
+import { useMobile } from "common/ui/useMediaQuery";
 import { Link, useNavigate } from "react-router-dom";
 import { List, RowComponentProps } from "react-window";
 import {
   Checkbox,
   useTableRowHeight,
   useFluidHover,
+  useAvailableWidth,
   FluidHoverHighlight,
   ArrowDropUp,
   ArrowDropDown,
@@ -33,6 +35,10 @@ import {
   bucketCapabilities,
 } from "./BucketListCells";
 
+// Breakpoints follow the table's own width: the sidebar shrinks it below the
+// viewport width, and styled-components 5 drops @container rules.
+const tableWidth = (width: number) =>
+  width === 0 || width >= 1100 ? "wide" : width >= 640 ? "medium" : "narrow";
 const Shell = styled.div`
   ${typography.body}
   min-width: 0;
@@ -43,14 +49,22 @@ const Shell = styled.div`
   font-variant-numeric: tabular-nums;
   --bucket-select-width: 28px;
   --bucket-menu-width: 36px;
-  /* Font-relative, so "Retained: 9.5 MiB" fits with wider fallback fonts
-     (e.g. DejaVu Sans on Linux); longer values wrap rather than clip. */
+  /* Font-relative, so sorted headers and "Retained: 9.5 MiB" fit with wider
+     fallback fonts (e.g. DejaVu Sans on Linux); longer values wrap, not clip. */
+  --bucket-objects-min: 11ch;
   --bucket-size-min: 15ch;
+  &:not([data-width="narrow"]) {
+    --bucket-size-min: 16ch;
+  }
   .bucketGrid {
     display: grid;
     grid-template-columns:
       minmax(120px, 1.8fr)
-      minmax(0, 0.7fr) minmax(var(--bucket-size-min), 1.1fr) minmax(0, 1fr)
+      minmax(var(--bucket-objects-min), 0.8fr) minmax(
+        var(--bucket-size-min),
+        1.1fr
+      )
+      minmax(0, 1fr)
       minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.1fr)
       minmax(0, 1fr) minmax(0, 1fr) var(--bucket-menu-width);
     align-items: center;
@@ -62,7 +76,11 @@ const Shell = styled.div`
   &[data-selection="true"] .bucketGrid {
     grid-template-columns:
       var(--bucket-select-width) minmax(120px, 1.8fr)
-      minmax(0, 0.7fr) minmax(var(--bucket-size-min), 1.1fr) minmax(0, 1fr)
+      minmax(var(--bucket-objects-min), 0.8fr) minmax(
+        var(--bucket-size-min),
+        1.1fr
+      )
+      minmax(0, 1fr)
       minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.1fr)
       minmax(0, 1fr) minmax(0, 1fr) var(--bucket-menu-width);
   }
@@ -93,10 +111,8 @@ const Shell = styled.div`
   .bucketNumber {
     text-align: end;
   }
-  @media (min-width: 1200px) {
-    .bucketNumber {
-      padding-inline-end: 12px;
-    }
+  &:not([data-width="narrow"]) .bucketNumber {
+    padding-inline-end: 12px;
   }
   .bucketCheck {
     display: flex;
@@ -133,41 +149,38 @@ const Shell = styled.div`
     outline: 2px solid var(--focus-ring);
     outline-offset: -2px;
   }
-  @media (max-width: 1199.98px) {
-    .bucketGrid {
-      grid-template-columns:
-        minmax(100px, 1.6fr) minmax(0, 0.6fr) minmax(
-          var(--bucket-size-min),
-          1fr
-        )
-        minmax(0, 1fr) minmax(0, 1fr) var(--bucket-menu-width);
-    }
-    &[data-selection="true"] .bucketGrid {
-      grid-template-columns:
-        var(--bucket-select-width) minmax(100px, 1.6fr)
-        minmax(0, 0.6fr) minmax(var(--bucket-size-min), 1fr) minmax(0, 1fr)
-        minmax(0, 1fr) var(--bucket-menu-width);
-    }
-    .bucketLow {
-      display: none;
-    }
+  &[data-width="medium"] .bucketGrid {
+    grid-template-columns:
+      minmax(100px, 1.6fr) minmax(var(--bucket-objects-min), 0.7fr)
+      minmax(var(--bucket-size-min), 1fr)
+      minmax(0, 1fr) minmax(0, 1fr) var(--bucket-menu-width);
   }
-  @media (max-width: 767.98px) {
-    .bucketGrid {
-      grid-template-columns: minmax(0, 1fr) var(--bucket-size-min) var(
-          --bucket-menu-width
-        );
-      padding: 0 8px;
-      gap: 4px;
-    }
-    &[data-selection="true"] .bucketGrid {
-      grid-template-columns:
-        var(--bucket-select-width) minmax(0, 1fr)
-        var(--bucket-size-min) var(--bucket-menu-width);
-    }
-    .bucketMedium {
-      display: none;
-    }
+  &[data-width="medium"][data-selection="true"] .bucketGrid {
+    grid-template-columns:
+      var(--bucket-select-width) minmax(100px, 1.6fr)
+      minmax(var(--bucket-objects-min), 0.7fr) minmax(
+        var(--bucket-size-min),
+        1fr
+      )
+      minmax(0, 1fr)
+      minmax(0, 1fr) var(--bucket-menu-width);
+  }
+  &[data-width="medium"] .bucketLow,
+  &[data-width="narrow"] .bucketLow,
+  &[data-width="narrow"] .bucketMedium {
+    display: none;
+  }
+  &[data-width="narrow"] .bucketGrid {
+    grid-template-columns: minmax(0, 1fr) var(--bucket-size-min) var(
+        --bucket-menu-width
+      );
+    padding: 0 8px;
+    gap: 4px;
+  }
+  &[data-width="narrow"][data-selection="true"] .bucketGrid {
+    grid-template-columns:
+      var(--bucket-select-width) minmax(0, 1fr)
+      var(--bucket-size-min) var(--bucket-menu-width);
   }
   @media (pointer: coarse) {
     --bucket-select-width: 40px;
@@ -178,6 +191,8 @@ const Header = styled.div`
   position: sticky;
   top: 0;
   z-index: 1;
+  scrollbar-gutter: stable;
+  overflow-y: hidden;
   background: var(--surface-3);
   color: var(--foreground);
   border-bottom: 1px solid var(--border);
@@ -351,6 +366,8 @@ export default function BucketsTable({
   const t = useT();
   const rowHeight = useTableRowHeight();
   const body = useRef<HTMLDivElement>(null);
+  const { elementRef, width } = useAvailableWidth();
+  const mobile = useMobile();
   const hover = useFluidHover(body, { gapClick: false });
   const columns: Column[] = [
     {
@@ -456,6 +473,8 @@ export default function BucketsTable({
   const rows = { records, columns, selected, common };
   return (
     <Shell
+      ref={elementRef}
+      data-width={mobile ? "narrow" : tableWidth(width)}
       role="table"
       aria-label={t("Buckets")}
       aria-rowcount={records.length + 1}
@@ -544,12 +563,20 @@ export default function BucketsTable({
             rowComponent={BucketRow}
             rowProps={rows}
             overscanCount={6}
-            style={{ height: "min(65vh, 720px)", minHeight: rowHeight * 4 }}
+            style={{
+              height: "min(65vh, 720px)",
+              minHeight: rowHeight * 4,
+              scrollbarGutter: "stable",
+            }}
           />
         ) : (
           <div
             role="rowgroup"
-            style={{ maxHeight: "min(65vh, 720px)", overflowY: "auto" }}
+            style={{
+              maxHeight: "min(65vh, 720px)",
+              overflowY: "auto",
+              scrollbarGutter: "stable",
+            }}
           >
             {records.map((bucket, index) => (
               <IdentityRow

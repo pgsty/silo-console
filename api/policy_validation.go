@@ -101,7 +101,11 @@ func validateBucketPolicyForWrite(policy string, bucketName string) error {
 		}
 	}
 
-	if _, err := iampolicy.ParseBucketPolicyConfig(strings.NewReader(trimmed), bucketName); err != nil {
+	p, err := iampolicy.ParseBucketPolicyConfig(strings.NewReader(trimmed), bucketName)
+	if err != nil {
+		return fmt.Errorf("%w: %v", ErrInvalidPolicyDocument, err)
+	}
+	if err := p.ValidateStrict(); err != nil {
 		return fmt.Errorf("%w: %v", ErrInvalidPolicyDocument, err)
 	}
 	return nil

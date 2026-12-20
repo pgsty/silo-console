@@ -367,7 +367,7 @@ func NewConsoleCredentials(accessKey, secretKey, location string, client *http.C
 
 	// LDAP authentication for Console
 	if ldap.GetLDAPEnabled() {
-		creds, err := auth.GetCredentialsFromLDAP(client, minioURL, accessKey, secretKey)
+		creds, err := auth.GetCredentialsFromLDAP(ldapLoginClient(client, minioURL), minioURL, accessKey, secretKey)
 		if err != nil {
 			return nil, err
 		}

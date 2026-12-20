@@ -116,8 +116,11 @@ test("pending bucket search cannot replace navigation to an object workspace", a
   await page.goto(`${SERVER_ENDPOINT}/buckets`);
   const link = page.getByRole("link", { name: "alpha", exact: true });
   await expect(link).toBeVisible();
-  await page.clock.install();
-  await page.clock.pauseAt(new Date());
+  // Pause before typing. The browser can advance past the runner's current
+  // time while Playwright is delivering the pause command.
+  const now = new Date();
+  await page.clock.install({ time: now });
+  await page.clock.pauseAt(new Date(now.getTime() + 60_000));
   await page.locator("#bucket-search").fill("alpha");
   await link.dispatchEvent("click");
   await expect(page).toHaveURL(`${SERVER_ENDPOINT}/browser/alpha`);
@@ -337,6 +340,79 @@ for (const width of [1440, 390]) {
     await expect(page).toHaveURL(`${SERVER_ENDPOINT}/browser/${longName}`);
   });
 }
+
+async function waitForBucketLayout(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    // A resize can start a sidebar transition that changes the space for buckets.
+    await new Promise(requestAnimationFrame);
+    const sidebar = document.querySelector(".menuBox");
+    const transitions = (sidebar?.getAnimations() ?? []).filter(
+      (animation) => animation instanceof CSSTransition,
+    );
+    await Promise.allSettled(
+      transitions.map((transition) => transition.finished),
+    );
+    // Let ResizeObserver publish the final table width.
+    await new Promise(requestAnimationFrame);
+  });
+}
+
+test("Objects fits beside the expanded sidebar while bucket rows scroll", async ({
+  page,
+}) => {
+  const many = Array.from({ length: 20 }, (_, i) => ({
+    ...buckets[0],
+    name: `bucket-${i}`,
+  }));
+  await page.route("**/api/v1/buckets", (route) =>
+    route.fulfill({ json: { buckets: many, usageUpdatedAt: at } }),
+  );
+  await page.goto(`${SERVER_ENDPOINT}/buckets?sort=objects&dir=desc`);
+  const table = page.getByRole("table", { name: "Buckets", exact: true });
+  const header = table.getByRole("columnheader", { name: "Objects" });
+  for (const width of [1440, 1280, 1200, 768]) {
+    await page.setViewportSize({ width, height: 800 });
+    if (width >= 1200) {
+      await expect(
+        page.getByRole("button", { name: "Collapse menu", exact: true }),
+      ).toBeVisible();
+    }
+    await expect(header).toHaveAttribute("aria-sort", "descending");
+    await expect(header.locator("svg")).toBeVisible();
+    await waitForBucketLayout(page);
+    expect(
+      await header
+        .locator(".sortLabel")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+    ).toBe(true);
+    expect(
+      await table
+        .getByRole("rowgroup")
+        .evaluate((el) => el.scrollHeight > el.clientHeight),
+    ).toBe(true);
+    // Compare the same frame, including only the columns visible at this width.
+    const row = table.locator(".bucketRow").first();
+    const edges = await table
+      .getByRole("columnheader")
+      .or(row.getByRole("cell"))
+      .evaluateAll((cells) => {
+        const header: number[] = [];
+        const body: number[] = [];
+        for (const cell of cells) {
+          const offsets = cell.closest(".bucketRow") ? body : header;
+          offsets.push(cell.getBoundingClientRect().left);
+        }
+        return { header, body };
+      });
+    expect(edges.header).toEqual(edges.body);
+  }
+  await page.setViewportSize({ width: 700, height: 800 });
+  await expect(header).toBeHidden();
+  await expect(
+    table.getByRole("button", { name: "Current size" }),
+  ).toBeVisible();
+});
 
 // "wide" stands in for Linux fallback fonts: Verdana has metrics close to
 // DejaVu Sans, which Chromium uses for system-ui on stock Ubuntu.
@@ -624,6 +700,7 @@ test("compact cards persist across navigation and fit every target width", async
       await page.evaluate(() => localStorage.getItem("sidebarOpen")),
     ).toBeNull();
     await expect(page.locator(".bucket-card")).toHaveCount(3);
+    await waitForBucketLayout(page);
     for (const card of await page.locator(".bucket-card").all()) {
       await expect(card).toContainText("Updated");
       await expect(

@@ -114,18 +114,24 @@ for i in $(seq 0 $((count - 1))); do
     fi
     test "$sha" = "$commit" || { echo "$import: $repository@$tag dereferences to $sha, record says $commit" >&2; problems=$((problems + 1)); continue; }
 
-    release=$(gh api "repos/$repository/releases/tags/$tag" 2>/dev/null || true)
+    release_present=false
+    if release=$(gh api "repos/$repository/releases/tags/$tag" 2>/dev/null); then
+      release_present=true
+    elif ! jq -e '.status == "404"' <<<"$release" >/dev/null 2>&1; then
+      echo "$import: failed to query GitHub release for $repository@$tag" >&2
+      problems=$((problems + 1)); continue
+    fi
     case "$kind" in
       module_tag)
         # A module tag needs no GitHub release. If one exists it must be a
         # published, source-only release: no binary is ever distributed from it.
-        if [ -n "$release" ]; then
+        if [ "$release_present" = true ]; then
           jq -e '.draft == false and (.assets | length) == 0' <<<"$release" >/dev/null \
             || { echo "$import: the GitHub release for module tag $tag must be published and carry no assets" >&2; problems=$((problems + 1)); }
         fi
         ;;
       calendar_release)
-        [ -n "$release" ] || { echo "$import: calendar_release $tag must be a published GitHub release" >&2; problems=$((problems + 1)); continue; }
+        [ "$release_present" = true ] || { echo "$import: calendar_release $tag must be a published GitHub release" >&2; problems=$((problems + 1)); continue; }
         jq -e '.draft == false and .prerelease == false and .immutable == true and (.assets | length) > 0' <<<"$release" >/dev/null \
           || { echo "$import: $tag must be published, immutable, non-prerelease and carry release assets" >&2; problems=$((problems + 1)); }
         latest=$(gh api "repos/$repository/releases/latest" --jq '.tag_name' 2>/dev/null || true)

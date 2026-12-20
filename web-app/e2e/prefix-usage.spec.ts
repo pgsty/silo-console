@@ -6,7 +6,10 @@ import * as Minio from "minio";
 import { expect, test } from "@playwright/test";
 import { SERVER_ENDPOINT, adminAccessKey, adminSecretKey } from "./consts";
 import { browserExecutable } from "./fixtures/browserExecutable";
-import type { PrefixUsageFrame } from "../src/api/consoleApi";
+import type {
+  BucketUsageResponse,
+  PrefixUsageFrame,
+} from "../src/api/consoleApi";
 
 test.describe.configure({ mode: "serial" });
 test.setTimeout(120_000);
@@ -28,7 +31,11 @@ const pageObjects = 1003;
 const created: { name: string; versionId?: string }[] = [];
 const put = async (name: string, size: number) => {
   const result = await client.putObject(bucket, name, Buffer.alloc(size));
-  created.push({ name, versionId: result.versionId });
+  // A zero-byte directory marker can have no version ID. Record every
+  // upload for cleanup, including markers removed by key alone.
+  created.push({ name, versionId: result.versionId ?? undefined });
+  if (!result.versionId && !(size === 0 && name.endsWith("/")))
+    throw new Error("Versioned upload returned no version ID");
 };
 
 test.beforeAll(async () => {
@@ -177,29 +184,46 @@ test("folder Refresh recalculates changed metadata without waiting for the stora
 test("bucket Refresh queues durable scans and the real UI shows completed current and retained usage", async ({
   page,
 }) => {
+  // A refresh returns 202 before the scan finishes. The previous totals can
+  // remain visible, so check the completion time against this request.
+  const waitForScan = async (accepted: BucketUsageResponse) => {
+    expect(accepted.enabled).toBe(true);
+    const request = accepted.buckets.find((item) => item.bucket === bucket);
+    const requestedAt = Date.parse(request?.requested_at ?? "");
+    expect(Number.isFinite(requestedAt)).toBe(true);
+    await expect
+      .poll(
+        async () => {
+          const status = await page.request.post(
+            `${SERVER_ENDPOINT}/api/v1/bucket-usage/status`,
+            { data: { buckets: [bucket] } },
+          );
+          expect(status.ok()).toBe(true);
+          const body: BucketUsageResponse = await status.json();
+          const record = body.buckets[0];
+          if (
+            record.state === "complete" &&
+            Date.parse(record.last_completed_at ?? "") >= requestedAt
+          ) {
+            return record.last_good?.totals;
+          }
+          return record.state;
+        },
+        { timeout: 30000 },
+      )
+      .toEqual(
+        expect.objectContaining({
+          current_bytes: String(34 + pageObjects),
+          retained_bytes: "24",
+        }),
+      );
+  };
   const response = await page.request.post(
     `${SERVER_ENDPOINT}/api/v1/bucket-usage/refresh`,
     { data: { buckets: [bucket] } },
   );
   expect(response.status()).toBe(202);
-  const accepted = await response.json();
-  expect(accepted.enabled).toBe(true);
-  await expect
-    .poll(
-      async () => {
-        const status = await page.request.post(
-          `${SERVER_ENDPOINT}/api/v1/bucket-usage/status`,
-          { data: { buckets: [bucket] } },
-        );
-        const body = await status.json();
-        const row = body.buckets[0];
-        return row.state === "complete"
-          ? row.last_good.totals.current_bytes
-          : row.state;
-      },
-      { timeout: 30000 },
-    )
-    .toBe(String(34 + pageObjects));
+  await waitForScan(await response.json());
   await page.goto(`${SERVER_ENDPOINT}/buckets`);
   await page.getByPlaceholder("Search buckets").fill(bucket);
   const row = page
@@ -211,7 +235,9 @@ test("bucket Refresh queues durable scans and the real UI shows completed curren
     new URL(response.url()).pathname.endsWith("/bucket-usage/refresh"),
   );
   await page.locator("#refresh-buckets").click();
-  expect((await queued).status()).toBe(202);
+  const refresh = await queued;
+  expect(refresh.status()).toBe(202);
+  await waitForScan(await refresh.json());
   await expect(row).toContainText("Updated");
   await expect(
     page

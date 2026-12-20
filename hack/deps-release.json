@@ -3,7 +3,7 @@
     "Maintained dependencies Console selects directly or through its one source replacement.",
     "kind=module_tag: a SemVer tag served by the Go proxy, optionally accompanied by a published source-only GitHub release with no binary assets.",
     "kind=calendar_release: an immutable published RELEASE.* GitHub release with assets; go.mod pins its pseudo-version because the tag is not SemVer.",
-    "kind=source_commit: an immutable MC pseudo-version accepted on main with successful Go, Crosscompile, VulnCheck and Test Release Pipeline push runs; no MC release tag or binaries are created.",
+    "kind=source_commit: an immutable MC pseudo-version accepted on main with successful Go, Crosscompile, VulnCheck and Test Release Pipeline push runs; the standalone MC release may still be a draft.",
     "release_pending=true records a tag the maintainer has not created yet: `make verifiers` warns and the tag preflight fails.",
     "Verified by hack/deps-release-check.sh; see docs/Release.md."
   ],
@@ -11,21 +11,20 @@
     {
       "selection": "direct",
       "import": "github.com/pgsty/silo-pkg/v3",
-      "version": "v3.16.1",
+      "version": "v3.17.5",
       "kind": "module_tag",
-      "tag": "v3.16.1",
-      "commit": "433f7eefa714a30b72ca70c4dffcd5faca25804f",
+      "tag": "v3.17.5",
+      "commit": "9f986555c937113bfa7a7f08af8b09a6ae064dab",
       "repository": "pgsty/silo-pkg"
     },
     {
       "selection": "replace",
       "import": "github.com/minio/mc",
       "replacement": "github.com/pgsty/mc",
-      "version": "v0.0.0-20261111180825-a37a9f054fba",
-      "kind": "calendar_release",
-      "commit": "a37a9f054fba828a0bbbceb4e9ff247ccf09c28d",
-      "repository": "pgsty/mc",
-      "tag": "RELEASE.2026-11-12T00-00-00Z"
+      "version": "v0.0.0-20261215195441-7b509c194670",
+      "kind": "source_commit",
+      "commit": "7b509c194670952f3635c6a5985f3d2368388a0b",
+      "repository": "pgsty/mc"
     }
   ]
 }

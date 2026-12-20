@@ -25,7 +25,7 @@ env:
   # maintained SILO server.
   MINIO_VERSION: silo-test:${{ github.run_id }}
   # The SILO candidate used for the Console release acceptance campaign.
-  SILO_TEST_REVISION: 263ee0510da51c555b7257bbe504b22355cac4b0
+  SILO_TEST_REVISION: ce33110a0f5b7a16a162846ade0e1b07117266c8
 
 jobs:
   compile-silo:
@@ -183,12 +183,12 @@ jobs:
       - name: Install GoReleaser
         uses: goreleaser/goreleaser-action@f06c13b6b1a9625abc9e6e439d9c05a8f2190e94 # v7.2.3
         with:
-          version: v2.20.1
+          version: v2.20.6
           install-only: true
       - name: Install Syft for release SBOM validation
         uses: anchore/sbom-action/download-syft@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
         with:
-          syft-version: v1.51.1
+          syft-version: v1.57.2
       - name: Build a snapshot and verify every artifact
         run: hack/verify-release-artifacts.sh snapshot
       - name: Compare source container metadata and frontend assets
@@ -214,12 +214,12 @@ jobs:
       - name: Install GoReleaser
         uses: goreleaser/goreleaser-action@f06c13b6b1a9625abc9e6e439d9c05a8f2190e94 # v7.2.3
         with:
-          version: v2.20.1
+          version: v2.20.6
           install-only: true
       - name: Install Syft for release SBOM validation
         uses: anchore/sbom-action/download-syft@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
         with:
-          syft-version: v1.51.1
+          syft-version: v1.57.2
       - name: Rebuild the same commit twice in independent checkouts
         run: hack/check-reproducible.sh
 

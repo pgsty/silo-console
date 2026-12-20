@@ -93,7 +93,8 @@ func (s *Store) RunSlice(ctx context.Context, client ListingClient, job Record, 
 		return &ScanFailure{Code: "duration", Limited: true}
 	}
 	scanCtx, cancel := context.WithTimeout(ctx, remaining)
-	objects := client.ListObjects(scanCtx, job.Bucket, minio.ListObjectsOptions{Recursive: true, WithVersions: true, StartAfter: lastKey, MaxKeys: 1000})
+	const pageSize = 1000
+	objects := client.ListObjects(scanCtx, job.Bucket, minio.ListObjectsOptions{Recursive: true, WithVersions: true, StartAfter: lastKey, MaxKeys: pageSize})
 	defer func() {
 		cancel()
 		for range objects {
@@ -106,6 +107,12 @@ func (s *Store) RunSlice(ctx context.Context, client ListingClient, job Record, 
 	ticker := time.NewTicker(interval)
 	defer ticker.Stop()
 	currentKey := ""
+	var firstResult time.Time
+	entries := 0
+	// A slow first response can consume the entire slice before delivering
+	// a page. Give the worker a short chance to drain that page instead of
+	// re-fetching it once per key. Never reset the total listing budget.
+	drain := min(c.ScanSlice/10, 50*time.Millisecond)
 	persist := func() error {
 		operation, cancel := context.WithTimeout(ctx, c.Heartbeat)
 		defer cancel()
@@ -159,12 +166,12 @@ func (s *Store) RunSlice(ctx context.Context, client ListingClient, job Record, 
 				return &ScanFailure{Code: "upstream"}
 			}
 			if object.Key != currentKey {
-				if currentKey != "" {
+				if currentKey == "" {
+					firstResult = time.Now()
+				} else {
+					// Only yield between complete version groups.
 					safeCounts, safeKey = counts, currentKey
-					// Always finish at least one key group in this slice. A
-					// slow first page must not yield the same resume cursor
-					// forever without counting any newly returned object.
-					if time.Since(sliceStarted) >= c.ScanSlice {
+					if time.Since(sliceStarted) >= c.ScanSlice && (entries >= pageSize || time.Since(firstResult) >= drain) {
 						return s.Yield(ctx, job, safe(), snapshot())
 					}
 				}
@@ -181,6 +188,7 @@ func (s *Store) RunSlice(ctx context.Context, client ListingClient, job Record, 
 				return &ScanFailure{Code: "upstream"}
 			}
 			counts = next
+			entries++
 		}
 	}
 }

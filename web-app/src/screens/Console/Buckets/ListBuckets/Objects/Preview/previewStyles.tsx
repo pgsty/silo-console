@@ -23,7 +23,7 @@ export const PreviewSurface = styled.div<{ $fullscreen?: boolean }>(
     width: "100%",
     minWidth: 0,
     minHeight: 180,
-    maxHeight: $fullscreen ? "calc(100vh - 260px)" : "min(60vh, 560px)",
+    maxHeight: $fullscreen ? "calc(100vh - 260px)" : "none",
     overflow: "auto",
     textAlign: "start",
     fontSize: 14,

@@ -9,10 +9,13 @@
 package api
 
 import (
+	"errors"
 	"io"
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/minio/console/pkg/auth/ldap"
 )
 
 type sourceHeaderRoundTripFunc func(*http.Request) (*http.Response, error)
@@ -182,5 +185,100 @@ func TestConsoleToSILOSourceIPBoundary(t *testing.T) {
 				t.Fatalf("SILO received XFF %v, want [%s]", siloXFF, tt.want)
 			}
 		})
+	}
+}
+
+func TestEmbeddedLDAPLoginScope(t *testing.T) {
+	const endpoint = "https://127.0.0.1:9000"
+	previous := GlobalMinIOConfig
+	t.Cleanup(func() { GlobalMinIOConfig = previous })
+	GlobalMinIOConfig = MinIOConfig{}
+	plain := GetMinIOHTTPClient("192.0.2.1")
+	if ldapLoginClient(plain, endpoint) != plain {
+		t.Fatal("standalone configuration changed the LDAP client")
+	}
+
+	for _, tt := range []struct {
+		name, configured, target, method, address string
+		wantHook                                  bool
+	}{
+		{"local", endpoint, endpoint, http.MethodPost, "[2001:db8::1]:3210", true},
+		{"missing address", endpoint, endpoint, http.MethodPost, "unknown", false},
+		{"non-login", endpoint, endpoint, http.MethodGet, "192.0.2.1", false},
+		{"different origin", endpoint, "https://127.0.0.1:9443", http.MethodPost, "192.0.2.1", false},
+		{"remote", "https://silo.example", "https://silo.example", http.MethodPost, "192.0.2.1", false},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			var calls, finishes, trips int
+			GlobalMinIOConfig.BeginLDAPLogin = func(ip string, header http.Header) func() {
+				calls++
+				if ip != "2001:db8::1" || ip != header.Get(xForwardedFor) {
+					t.Errorf("unexpected client address %q", ip)
+				}
+				header.Set("X-Test-Login", "local")
+				return func() { finishes++ }
+			}
+			next := sourceHeaderRoundTripFunc(func(req *http.Request) (*http.Response, error) {
+				trips++
+				if got := req.Header.Get("X-Test-Login") != ""; got != (tt.wantHook && trips == 1) {
+					t.Errorf("trip %d has login header = %v", trips, got)
+				}
+				// Follow a same-endpoint redirect with the original method.
+				if trips == 1 && tt.wantHook {
+					return &http.Response{StatusCode: http.StatusTemporaryRedirect, Header: http.Header{"Location": {endpoint}}, Body: http.NoBody}, nil
+				}
+				return &http.Response{StatusCode: http.StatusOK, Body: http.NoBody}, nil
+			})
+			client := &http.Client{Transport: &ConsoleTransport{Transport: next, ClientIP: tt.address}}
+			req, err := http.NewRequest(tt.method, tt.target, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			resp, err := ldapLoginClient(client, tt.configured).Do(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			resp.Body.Close()
+			want := 0
+			if tt.wantHook {
+				want = 1
+			}
+			if calls != want || finishes != want || trips != 1+want || req.Header.Get("X-Test-Login") != "" {
+				t.Fatalf("calls=%d finishes=%d trips=%d original headers=%v", calls, finishes, trips, req.Header)
+			}
+		})
+	}
+}
+
+func TestEmbeddedLDAPLoginFallback(t *testing.T) {
+	t.Setenv(ldap.ConsoleLDAPEnabled, "on")
+	t.Setenv(ConsoleMinIOServer, "http://127.0.0.1:9000")
+	previous := GlobalMinIOConfig
+	t.Cleanup(func() { GlobalMinIOConfig = previous })
+	var active bool
+	GlobalMinIOConfig.BeginLDAPLogin = func(_ string, header http.Header) func() {
+		active = true
+		header.Set("X-Test-Login", "local")
+		return func() { active = false }
+	}
+	var trips int
+	next := sourceHeaderRoundTripFunc(func(req *http.Request) (*http.Response, error) {
+		defer req.Body.Close()
+		trips++
+		if trips == 1 {
+			if !active || req.Header.Get("X-Test-Login") != "local" {
+				t.Error("missing login hook on LDAP request")
+			}
+			return nil, errors.New("not found")
+		}
+		if active || req.Header.Get("X-Test-Login") != "" || req.Header.Get("Authorization") == "" {
+			t.Error("signed fallback should use the original client after cleanup")
+		}
+		body := `<AssumeRoleResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/"/>`
+		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body))}, nil
+	})
+	client := &http.Client{Transport: &ConsoleTransport{Transport: next, ClientIP: "192.0.2.1"}}
+	if _, err := NewConsoleCredentials("example", "example-key", "", client); err != nil || trips != 2 || active {
+		t.Fatalf("trips=%d active=%v err=%v", trips, active, err)
 	}
 }
