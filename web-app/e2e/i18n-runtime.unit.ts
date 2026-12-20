@@ -37,7 +37,7 @@ test("English remains default; stored locales and their tags are validated", () 
     if (original) Object.defineProperty(globalThis, "localStorage", original);
     else delete (globalThis as { localStorage?: unknown }).localStorage;
   }
-  expect(languages).toHaveLength(10);
+  expect(languages).toHaveLength(11);
   for (const language of languages)
     expect(Intl.getCanonicalLocales(localeTag(language))).toHaveLength(1);
   expect(localizeUrl("https://silo.pgsty.com/docs/", "fr")).toBe(

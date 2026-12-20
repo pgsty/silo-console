@@ -173,7 +173,7 @@ const messages: Dictionary = {
   User: "사용자",
   Buckets: "버킷",
   Policies: "정책",
-  Identity: "자격 증명",
+  Identity: "ID 관리",
   Users: "사용자",
   Groups: "그룹",
   Monitoring: "모니터링",

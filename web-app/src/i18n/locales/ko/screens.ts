@@ -69,7 +69,7 @@ const messages: Dictionary = {
     "작업은 이 세션에서 계속 실행됩니다. 다른 페이지의 작업 메뉴에서 진행 상황을 확인할 수 있습니다.",
   "Delete Versions": "버전 삭제",
   "Cluster health": "클러스터 상태",
-  "servers online": "개 서버 온라인",
+  "servers online": "서버 온라인",
   "{count} drives online": "드라이브 {count}개 온라인",
   "{count} server(s) offline": "서버 {count}대 오프라인",
   "{count} drive(s) offline": "드라이브 {count}개 오프라인",
@@ -193,7 +193,7 @@ const messages: Dictionary = {
   "Configure KES or KMS on the SILO server to manage encryption keys in Console.":
     "콘솔에서 암호화 키를 관리하려면 SILO 서버에 KES 또는 KMS를 구성하세요.",
   "Local identity management is unavailable":
-    "로컬 자격 증명를 사용할 수 없습니다",
+    "로컬 ID 관리 기능을 사용할 수 없습니다",
   "LDAP is enabled. Manage users and groups in your LDAP directory; connection settings are available on the LDAP configuration page.":
     "LDAP가 활성화되어 있습니다. LDAP 디렉터리에서 사용자와 그룹을 관리하세요. 연결 설정은 LDAP 구성 페이지에서 확인할 수 있습니다.",
   "Tier creation is unavailable": "계층 생성을 사용할 수 없습니다",
@@ -608,7 +608,7 @@ const messages: Dictionary = {
   Bandwidth: "대역폭",
   "Enter a non-negative bandwidth below 8 PiB/s, with at most two decimals (0 means unlimited).":
     "8 PiB/s 미만의 음이 아닌 대역폭을 소수점 이하 둘째 자리까지 입력하세요(0은 무제한).",
-  "Bitrot Scan": "비트롯 스캔",
+  "Bitrot Scan": "비트 로트 스캔",
   Brokers: "브로커",
   "Browse Bucket": "버킷 탐색",
   Bucket: "버킷",
@@ -976,7 +976,7 @@ const messages: Dictionary = {
   "Enter Keep Alive Interval": "Keep Alive 간격을 입력하세요",
   "Enter Key": "키를 입력하세요",
   "Enter Max IO": "최대 IO를 입력하세요",
-  "Enter Max Sleep Duration": "최대 대기(Sleep) 시간을 입력하세요",
+  "Enter Max Sleep Duration": "최대 대기 시간을 입력하세요",
   "Enter Max Wait": "최대 대기 시간을 입력하세요",
   "Enter Name (Eg. REMOTE-TIER)": "이름을 입력하세요 (예: REMOTE-TIER)",
   "Enter NATS password": "NATS 비밀번호를 입력하세요",
@@ -1139,7 +1139,7 @@ const messages: Dictionary = {
   Index: "인덱스",
   "Initially, only one of the sites added for replication may have data. After site-replication is successfully configured, this data is replicated to the other (initially empty) sites. Subsequently, objects may be written to any of the sites, and they will be replicated to all other sites.":
     "초기에는 복제용으로 추가된 사이트 중 한 곳에만 데이터가 있어야 합니다. 사이트 복제 구성이 완료되면 이 데이터가 다른(초기에는 비어 있는) 사이트로 복제됩니다. 이후에는 어느 사이트에든 객체를 쓸 수 있으며 모든 다른 사이트로 복제됩니다.",
-  "Inspect Decryption Key": "검사 복호화 키",
+  "Inspect Decryption Key": "복호화 키 검사",
   "Inspect Object": "객체 검사",
   "Inspect this file": "이 파일 검사",
   Internal: "내부",
@@ -1207,15 +1207,15 @@ const messages: Dictionary = {
   "Manually Configure String": "연결 문자열 수동 구성",
   March: "3월",
   "Max IO": "최대 IO",
-  "Max Sleep": "최대 Sleep",
-  "Max Wait": "최대 대기",
+  "Max Sleep": "최대 대기 시간",
+  "Max Wait": "최대 대기 시간",
   "Maximum Replication Workers": "최대 복제 워커 수",
   "Maximum number of replication workers (1–500, default 500)":
     "최대 복제 워커 수(1–500, 기본값 500)",
   "Maximum IO requests allowed between objects to slow down heal operation, e.g. 3":
     "복구 작업 속도를 늦추기 위해 객체 간 허용되는 최대 IO 요청 수 (예: 3)",
   "Maximum limit for undelivered messages, defaults to '10000'":
-    "미전달 메시지의 최대 제한 수 (기본값: '10000')",
+    "미전달 메시지의 최대 수(기본값: '10000')",
   "Maximum number of concurrent requests, e.g. '1600'":
     "최대 동시 요청 수 (예: '1600')",
   "Maximum sleep duration between objects to slow down heal operation, e.g. 2s":
@@ -1356,7 +1356,7 @@ const messages: Dictionary = {
     "mTLS 권한 부여용 클라이언트 키 경로",
   "Peer Sites": "피어 사이트",
   "Perform bitrot scan on disks when checking objects during scanner":
-    "스캐너 실행 중 객체 확인 시 디스크에 대해 비트롯 스캔을 수행합니다",
+    "스캐너 실행 중 객체 확인 시 디스크에서 비트 로트 스캔을 수행합니다",
   "Performance test": "성능 테스트",
   "Persist queue across broker restarts when set to 'on', default is 'off'":
     "'on'으로 설정하면 브로커 재시작 후에도 큐를 유지합니다(기본값: 'off')",
@@ -1388,7 +1388,7 @@ const messages: Dictionary = {
   "Please verify that string is uppercase only and contains valid characters (numbers, dashes & underscores).":
     "문자열이 대문자로만 구성되어 있고 유효한 문자(숫자, 하이픈, 밑줄)만 포함하는지 확인하세요.",
   Policy: "정책",
-  "Policy has no statements": "정책에 문이 없습니다",
+  "Policy has no statements": "정책에 Statement가 없습니다",
   "Policy mapping": "정책 매핑",
   "Policy Mappings": "정책 매핑",
   "Policy Name": "정책 이름",
@@ -1690,7 +1690,7 @@ const messages: Dictionary = {
     "입력하여 {file}의 버전을 필터링하세요",
   "Start typing to search for a Policy": "입력하여 정책을 검색하세요",
   "Start typing to search for Groups": "입력하여 그룹을 검색하세요",
-  Statements: "문",
+  Statements: "Statement",
   Status: "상태",
   "Status Code": "상태 코드",
   Stop: "중지",
@@ -1767,7 +1767,7 @@ const messages: Dictionary = {
     "아직 이 정책이 연결된 사용자가 없습니다.",
   "There are no Users yet.": "아직 사용자가 없습니다.",
   "There is no information with this criteria":
-    "해당 조건에 일치하는 정보가 없습니다",
+    "해당 조건과 일치하는 정보가 없습니다",
   "There was an error": "오류가 발생했습니다",
   "There was an error creating a Policy ": "정책 생성 중 오류가 발생했습니다",
   "There was an error creating a Policy: {details}. Please check Policy syntax.":
@@ -1957,7 +1957,7 @@ const messages: Dictionary = {
   "You can add policies to the group by selecting it from the Groups view after creation. The Policy view lets you manage the assigned policies for the group.":
     "생성 후 그룹 보기에서 해당 그룹을 선택하여 정책을 추가할 수 있습니다. 정책 보기에서는 그룹에 할당된 정책을 관리할 수 있습니다.",
   "You can choose to {excludePrefixes} from versioning if Object Locking is not enabled.":
-    "객체 잠금이 활성화되어 있지 않은 경우 버전 관리에서 {excludePrefixes} 옵션을 선택할 수 있습니다.",
+    "객체 잠금이 활성화되어 있지 않은 경우 버전 관리에서 {excludePrefixes}를 제외할 수 있습니다.",
   "You can download the the Health report JSON File.":
     "상태 보고서 JSON 파일을 다운로드할 수 있습니다.",
   "You can increase the maximum configuration time by setting the MINIO_STS_DURATION environment variable on all your nodes.":

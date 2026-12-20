@@ -12,11 +12,11 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync, gzipSync } from "fflate";
 
 // Decimal KB, using the same gzip settings as gzip-embed.mjs.
-// Ten UI languages are bundled statically. This explicitly trades ~0.57 MB
+// Eleven UI languages are bundled statically. This explicitly trades ~0.63 MB
 // of compressed catalogs for synchronous, offline language switching. Keep
 // the aggregate language budget independent of the per-chunk budget.
 export const BUDGETS = {
-  loginInitial: 850_000,
+  loginInitial: 860_000,
   chunk: 350_000,
   languages: 630_000,
 };

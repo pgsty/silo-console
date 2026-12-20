@@ -10,7 +10,7 @@ const messages: Dictionary = {
   "### IAM policies\n\nSILO uses Policy-Based Access Control (PBAC) to define the authorized actions and resources to which an authenticated user has access. Each policy describes one or more actions and conditions that outline the permissions of a user or group of users.\n\nSILO PBAC is built for compatibility with AWS IAM policy syntax, structure, and behavior. The SILO documentation makes a best-effort to cover IAM-specific behavior and functionality. Consider deferring to the IAM documentation for more complete documentation on AWS IAM-specific topics.":
     "### IAM 정책\n\nSILO는 정책 기반 액세스 제어(PBAC)를 사용하여 인증된 사용자가 액세스할 수 있는 허용된 작업과 리소스를 정의합니다. 각 정책은 사용자 또는 사용자 그룹의 권한을 규정하는 하나 이상의 작업과 조건을 설명합니다.\n\nSILO PBAC는 AWS IAM 정책 구문, 구조 및 동작과 호환되도록 구축되었습니다. SILO 문서는 IAM 관련 동작과 기능을 최대한 다루고 있으며, AWS IAM 고유 주제에 대한 보다 자세한 내용은 AWS IAM 공식 문서를 참조하시기 바랍니다.",
   "### Access keys\n\nSILO access keys are child identities of an authenticated SILO user, including externally managed identities. Each access key inherits its privileges based on the policies attached to it’s parent user or those groups in which the parent user has membership. Access Keys also support an optional inline policy which further restricts access to a subset of actions and resources available to the parent user.":
-    "### 액세스 키\n\nSILO 액세스 키는 외부에서 관리되는 자격 증명을 포함하여 인증된 SILO 사용자의 하위 자격 증명입니다. 각 액세스 키는 상위 사용자에게 연결된 정책이나 상위 사용자가 속한 그룹의 정책에 따라 권한을 상속받습니다. 또한 액세스 키는 상위 사용자에게 허용된 작업 및 리소스의 일부로 액세스를 추가로 제한하는 선택적 인라인 정책을 지원합니다.",
+    "### 액세스 키\n\nSILO 액세스 키는 외부에서 관리되는 ID를 포함한 인증된 SILO 사용자의 하위 ID입니다. 각 액세스 키는 상위 사용자에게 연결된 정책이나 상위 사용자가 속한 그룹의 정책에 따라 권한을 상속받습니다. 또한 액세스 키는 상위 사용자에게 허용된 작업 및 리소스의 일부로 액세스를 추가로 제한하는 선택적 인라인 정책을 지원합니다.",
   "### Event destinations\n\nSILO bucket notifications allow administrators to send notifications to supported external services on certain object or bucket events. SILO supports bucket and object-level S3 events similar to the Amazon S3 Event Notifications.":
     "### 이벤트 대상\n\nSILO 버킷 알림을 사용하면 관리자가 특정 객체 또는 버킷 이벤트 발생 시 지원되는 외부 서비스로 알림을 보낼 수 있습니다. SILO는 Amazon S3 이벤트 알림과 유사한 버킷 및 객체 수준의 S3 이벤트를 지원합니다.",
   "### Inspect examples\n\nDownload object metadata or constituent parts from the drives as a ZIP archive. Enable **Encrypt** to protect the downloaded archive; save the decryption key when it is shown.\n\n- **Object metadata:** Volume/Bucket `test-bucket`, Path `test*/xl.meta`.\n- **Object parts:** Volume/Bucket `test-bucket`, Path `test*/*/part.*`.\n- **Recursive prefix:** Volume/Bucket `test-bucket`, Path `test/**`.\n\n**Caution:** Recursive inspection can be expensive. Limit the bucket and path before starting; use recursive patterns only when necessary.":
@@ -290,14 +290,14 @@ const messages: Dictionary = {
     "상태 진단 섹션에서는 SILO 배포에 대한 상태 진단을 실행할 수 있는 인터페이스를 제공합니다. 보고서는 배포 환경에서 생성되어 브라우저로 직접 다운로드됩니다.",
   "IDP Docs": "IDP 문서",
   "SILO supports multiple external identity managers through OpenID Connect-Compatible Active Directory / LDAP":
-    "SILO는 OpenID Connect 호환 Active Directory / LDAP을 통해 여러 외부 자격 증명자를 지원합니다",
+    "SILO는 OpenID Connect 호환 Active Directory / LDAP를 통해 여러 외부 ID 관리 시스템을 지원합니다",
   "Built-in SILO IDP": "기본 제공 SILO IDP",
   "SILO includes a built-in IDentity Provider (IDP) that provides core identity management functionality.":
-    "SILO에는 핵심 자격 증명 기능을 제공하는 기본 제공 ID 공급자(IDP)가 포함되어 있습니다.",
+    "SILO에는 핵심 ID 관리 기능을 제공하는 기본 제공 ID 공급자(IDP)가 포함되어 있습니다.",
   "Active Directory / LDAP Access Management":
     "Active Directory / LDAP 액세스 관리",
   "For identities managed by the external AD/LDAP provider, SILO uses the user’s Distinguished Name and attempts to map it against an existing policy.":
-    "외부 AD/LDAP 공급자가 관리하는 자격 증명의 경우, SILO는 사용자의 고유 이름(Distinguished Name)을 사용하여 기존 정책에 매핑을 시도합니다.",
+    "외부 AD/LDAP 공급자가 관리하는 ID의 경우, SILO는 사용자의 고유 이름(Distinguished Name)을 사용하여 기존 정책에 매핑을 시도합니다.",
   "Keycloak configuration": "Keycloak 구성",
   "You can configure SILO to use Keycloak as an external IDentity Provider (IDP) for authentication of users via the OpenID Connect (OIDC) protocol.":
     "OpenID Connect(OIDC) 프로토콜을 통해 사용자를 인증하기 위한 외부 ID 공급자(IDP)로 Keycloak을 사용하도록 SILO를 구성할 수 있습니다.",
@@ -381,7 +381,7 @@ const messages: Dictionary = {
     "콘솔을 사용하여 버킷을 관리하는 방법을 알아보세요",
   "Bucket Replication": "버킷 복제",
   "SILO server-side bucket replication is an automatic bucket-level configuration that synchronizes objects between a source and destination bucket.":
-    "SILO 서버 측 버킷 복제는 소스 버킷과 대상 버킷 간에 객체를 동기화하는 버킷 수준의 자동 구성입니다.",
+    "SILO 서버 측 버킷 복제는 원본 버킷과 대상 버킷 간에 객체를 동기화하는 버킷 수준의 자동 구성입니다.",
   "This video gives an overview of how to set up and use object versioning as part of a data lifecycle management strategy.":
     "이 동영상에서는 데이터 수명 주기 관리 전략의 일환으로 객체 버전 관리를 설정하고 사용하는 방법을 개괄적으로 설명합니다.",
   "Versioning Lab": "버전 관리 실습",
