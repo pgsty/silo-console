@@ -20,7 +20,7 @@ The three source files organize translation work; they are not loading phases. T
 precedence is chrome > screens > help. Language switching is synchronous and
 works offline after the application has loaded. There are no locale fetches,
 loading states, timers, retry loops or additional runtime dependencies. The
-bundle budget includes all ten languages, checks the aggregate catalog size and
+bundle budget includes all eleven languages, checks the aggregate catalog size and
 requires every language asset to be in the initial static dependency graph.
 The existing per-chunk limit also applies to each language asset.
 
@@ -51,7 +51,7 @@ missing translations. Key migration preserves translated values, rejects
 placeholder changes and existing destination keys; review the diff and run
 coverage afterward. Catalogs are read as literal data without executing code.
 
-French, German, Spanish, Russian, Japanese, Arabic and Turkish use AI-assisted
+French, German, Spanish, Russian, Japanese, Arabic, Turkish and Korean use AI-assisted
 translation drafts, revised with UI context, the glossary, plural forms and
 review of destructive-operation copy. Drafting tools and translation services
 are not application or build dependencies. Native-speaker corrections are
