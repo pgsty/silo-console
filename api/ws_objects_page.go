@@ -34,7 +34,7 @@ const (
 var (
 	// wsObjectPageTimeout bounds one objects page, region lookup included;
 	// wsRewindTimeout bounds one rewind listing.
-	wsObjectPageTimeout = newWSDuration(30 * time.Second)
+	wsObjectPageTimeout = newWSDuration(2 * time.Minute)
 	wsRewindTimeout     = newWSDuration(60 * time.Second)
 	// wsRewindMaxItems caps the rows one rewind listing returns. It bounds
 	// what reaches the browser, not the versions the server scans to produce
