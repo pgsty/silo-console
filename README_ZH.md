@@ -12,7 +12,7 @@ SILO 对象存储的 Web 管理控制台，由 Pigsty 社区维护。前端使�
 
 访问密钥过期时间无效时，控制台会返回 HTTP 400。本版还新增了韩语界面，并修复了对象预览中的双滚动条问题。[变更日志](CHANGELOG.md#release-v286) · [下载](https://github.com/pgsty/silo-console/releases)
 
-本版使用 Go 1.27.5 和 silo-pkg v3.17.5。MC replacement 固定为 `v0.0.0-20261215195441-7b509c194670`，对应 mcli `RELEASE.2026-12-16T00-00-00Z` 的源码提交 `7b509c194670952f3635c6a5985f3d2368388a0b`。上游 minio-go SDK 保持在 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
+本版使用 Go 1.27.5 和 silo-pkg v3.17.5。MC replacement 固定为 `v0.0.0-20261215195441-7b509c194670`，对应 mcli `RELEASE.2026-12-16T00-00-00Z` 的源码提交 `7b509c194670952f3635c6a5985f3d2368388a0b`。当前源码使用上游 minio-go SDK `v7.4.2-0.20261224194505-a625da073cc5`。[发布依赖记录](hack/deps-release.json)。
 
 Console v2.6.0 已加入目录与存储桶用量扫描、按需刷新、持久化后台任务、数据新鲜度元数据和保留版本统计，
 并强化存储桶数值校验、配额与复制处理、锁定桶版本控制检查，以及不同宽度和字体下的表格布局。

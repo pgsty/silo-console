@@ -47,10 +47,10 @@ jobs:
           version: v0.36.1
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
         with:
-          cosign-release: v3.1.6
+          cosign-release: v3.1.7
       - uses: anchore/sbom-action/download-syft@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
         with:
-          syft-version: v1.57.2
+          syft-version: v1.58.0
       - name: Verify the published inputs
         run: hack/stage-published-image.sh "$TAG" "$RUNNER_TEMP/image-context"
       - name: Build the versioned image without replacing an existing version
