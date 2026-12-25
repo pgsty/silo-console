@@ -55,8 +55,7 @@ const messages: Dictionary = {
     "서버 처리 결과가 확인되지 않았습니다. 다른 작업을 수행하기 전에 이 객체를 검사하세요.",
   "Task failed: {name}": "작업 실패: {name}",
   "Task completed: {name}": "작업 완료: {name}",
-  "Open Tasks to inspect the results.":
-    "결과를 확인하려면 작업을 여세요.",
+  "Open Tasks to inspect the results.": "결과를 확인하려면 작업을 여세요.",
   "The request failed. Inspect the object before trying again.":
     "요청에 실패했습니다. 다시 시도하기 전에 객체를 확인하세요.",
   "Tasks are still running": "작업이 아직 실행 중입니다",
@@ -673,8 +672,7 @@ const messages: Dictionary = {
   "Client cert for mTLS authentication": "mTLS 인증용 클라이언트 인증서",
   "Client cert for NATS mTLS auth": "NATS mTLS 인증용 클라이언트 인증서",
   "Client Cert Key": "클라이언트 인증서 키",
-  "Client cert key for mTLS authentication":
-    "mTLS 인증용 클라이언트 인증서 키",
+  "Client cert key for mTLS authentication": "mTLS 인증용 클라이언트 인증서 키",
   "Client cert key for NATS mTLS authorization":
     "NATS mTLS 권한 부여용 클라이언트 인증서 키",
   "Client ID is required": "클라이언트 ID는 필수입니다",
@@ -1005,7 +1003,8 @@ const messages: Dictionary = {
   "Enter SSL Mode": "SSL 모드를 입력하세요",
   "Enter Storage Class": "스토리지 클래스를 입력하세요",
   "Enter Streaming Cluster ID": "스트리밍 클러스터 ID를 입력하세요",
-  "Enter Streaming in flight value": "전송 중(In-flight) 메시지 수를 입력하세요",
+  "Enter Streaming in flight value":
+    "전송 중(In-flight) 메시지 수를 입력하세요",
   "Enter Table Name": "테이블 이름을 입력하세요",
   "Enter Tag Key": "태그 키를 입력하세요",
   "Enter Tag Label": "태그 값을 입력하세요",
@@ -1108,8 +1107,7 @@ const messages: Dictionary = {
   "Health Report complete": "상태 보고서 완료됨",
   "Health Report file is ready to be downloaded.":
     "상태 보고서 파일을 다운로드할 준비가 되었습니다.",
-  "Health report generated successfully!":
-    "상태 보고서가 생성되었습니다!",
+  "Health report generated successfully!": "상태 보고서가 생성되었습니다!",
   "Health Report in progress...": "상태 보고서 생성 중...",
   "Health Report started. Please do not refresh page during diagnosis.":
     "상태 보고서 생성을 시작했습니다. 진단 중에는 페이지를 새로고침하지 마세요.",
@@ -1151,8 +1149,7 @@ const messages: Dictionary = {
   July: "7월",
   June: "6월",
   "Just now": "방금 전",
-  "Kafka topic used for bucket notifications":
-    "버킷 알림에 사용할 Kafka 토픽",
+  "Kafka topic used for bucket notifications": "버킷 알림에 사용할 Kafka 토픽",
   "Keep Alive Interval": "Keep Alive 간격",
   "Keep-alive interval for MQTT connections in s,m,h,d":
     "MQTT 연결의 Keep-alive 간격(단위: s, m, h, d)",
@@ -1186,8 +1183,7 @@ const messages: Dictionary = {
   Link: "링크",
   'List of etcd endpoints e.g. "http://localhost:2379" - you can write one per field':
     'etcd 엔드포인트 목록 (예: "http://localhost:2379") - 필드당 하나씩 입력하세요',
-  "List of origins allowed for CORS requests":
-    "CORS 요청이 허용되는 원본 목록",
+  "List of origins allowed for CORS requests": "CORS 요청이 허용되는 원본 목록",
   "List of Replicated Sites": "복제된 사이트 목록",
   "Load more": "더 불러오기",
   "Load more Versions": "버전 더 불러오기",
@@ -1249,8 +1245,7 @@ const messages: Dictionary = {
   "MQTT server endpoint e.g. `tcp://localhost:1883`":
     "MQTT 서버 엔드포인트 (예: `tcp://localhost:1883`)",
   "MQTT username": "MQTT 사용자 이름",
-  "Multi Bucket lifecycle Assignments Results":
-    "다중 버킷 수명 주기 할당 결과",
+  "Multi Bucket lifecycle Assignments Results": "다중 버킷 수명 주기 할당 결과",
   Name: "이름",
   "Name for identity provider configuration": "ID 공급자 구성 이름",
   "Name of the AMQP exchange": "AMQP Exchange 이름",
@@ -1296,7 +1291,8 @@ const messages: Dictionary = {
   "Non-current Expiration Days": "이전 버전 만료 일수",
   "Non-current Transition Days": "이전 버전 전환 일수",
   "Non-Current Version": "이전 버전",
-  "Non-current Version Transition Storage Class": "이전 버전 전환 스토리지 클래스",
+  "Non-current Version Transition Storage Class":
+    "이전 버전 전환 스토리지 클래스",
   None: "없음",
   "Not what you expected?": "원하는 결과가 아닌가요?",
   "Note:": "참고:",
@@ -1670,7 +1666,8 @@ const messages: Dictionary = {
   "something went wrong": "문제가 발생했습니다",
   "Something went wrong.": "문제가 발생했습니다.",
   "Sort by": "정렬 기준",
-  "Specify the version of the Kafka cluster": "Kafka 클러스터 버전을 지정하세요",
+  "Specify the version of the Kafka cluster":
+    "Kafka 클러스터 버전을 지정하세요",
   "Specify the version of the Kafka cluster e.g '2.2.0'":
     "Kafka 클러스터 버전을 지정하세요 (예: '2.2.0')",
   "Speed Test results:": "속도 테스트 결과:",
@@ -1866,7 +1863,8 @@ const messages: Dictionary = {
   "Unique descriptive string for this destination":
     "이 대상을 설명하는 고유한 문자열",
   "Unique ID for NATS streaming cluster": "NATS 스트리밍 클러스터의 고유 ID",
-  "Update Credentials - {type} / {name}": "자격 증명 업데이트 - {type} / {name}",
+  "Update Credentials - {type} / {name}":
+    "자격 증명 업데이트 - {type} / {name}",
   "Upload File": "파일 업로드",
   "Upload Files": "파일 업로드",
   "upload files to this bucket": "이 버킷에 파일 업로드",
@@ -1953,7 +1951,8 @@ const messages: Dictionary = {
   Years: "년",
   Yes: "예",
   "Yes, I am sure": "예, 확인했습니다",
-  "You can add a comment to this setting": "이 설정에 설명을 추가할 수 있습니다",
+  "You can add a comment to this setting":
+    "이 설정에 설명을 추가할 수 있습니다",
   "You can add policies to the group by selecting it from the Groups view after creation. The Policy view lets you manage the assigned policies for the group.":
     "생성 후 그룹 보기에서 해당 그룹을 선택하여 정책을 추가할 수 있습니다. 정책 보기에서는 그룹에 할당된 정책을 관리할 수 있습니다.",
   "You can choose to {excludePrefixes} from versioning if Object Locking is not enabled.":

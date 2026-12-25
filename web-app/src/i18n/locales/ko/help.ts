@@ -106,8 +106,7 @@ const messages: Dictionary = {
     "SILO 버전 관리는 의도하지 않은 덮어쓰기와 삭제로부터 보호하며 쓰기 작업을 “실행 취소”할 수 있도록 지원합니다.",
   "Lifecycle Management II - Versioning and Lifecycle Management":
     "수명 주기 관리 II - 버전 관리 및 수명 주기 관리",
-  "Creating a New Bucket in a Specific Region":
-    "특정 리전에 새 버킷 생성",
+  "Creating a New Bucket in a Specific Region": "특정 리전에 새 버킷 생성",
   "A Bucket can be created in a specified region":
     "지정된 리전에 버킷을 생성할 수 있습니다",
   "What are Settings and Configurations?": "설정 및 구성이란 무엇인가요?",
@@ -191,8 +190,7 @@ const messages: Dictionary = {
   "Publish Audit Logs to an HTTP webhook": "HTTP Webhook으로 감사 로그 게시",
   "You can configure a new HTTP webhook endpoint  to which SILO publishes audit logs using either  environment variables or by setting runtime  configuration settings":
     "환경 변수 또는 런타임 구성 설정을 사용하여 SILO가 감사 로그를 게시할 새 HTTP Webhook 엔드포인트를 구성할 수 있습니다",
-  "Publish Audit Logs to an External Service":
-    "외부 서비스로 감사 로그 게시",
+  "Publish Audit Logs to an External Service": "외부 서비스로 감사 로그 게시",
   "Audit logs are granular descriptions of each operation  on the SILO deployment supporting security  standards and regulations which require  detailed tracking of operations.":
     "감사 로그는 작업에 대한 상세 추적을 요구하는 보안 표준 및 규정을 지원하기 위해 SILO 배포에서 수행된 각 작업을 세밀하게 기록한 내역입니다.",
   "Publish Events to Kafka": "Kafka로 이벤트 게시",
@@ -347,8 +345,7 @@ const messages: Dictionary = {
   "Manipulating Objects": "객체 조작",
   "A demo of Prefixes & Objects with examples of copying and deleting an object, as well as CopySource Object.":
     "객체 복사 및 삭제와 CopySource 객체 예제가 포함된 접두사 및 객체 데모입니다.",
-  "Example Policy - Bucket Resource Access":
-    "정책 예제 - 버킷 리소스 액세스",
+  "Example Policy - Bucket Resource Access": "정책 예제 - 버킷 리소스 액세스",
   "An example policy demonstrating authorization  limited to a named bucket":
     "지정된 버킷으로 권한 부여를 제한하는 방법을 보여주는 정책 예제입니다",
   Performance: "성능",

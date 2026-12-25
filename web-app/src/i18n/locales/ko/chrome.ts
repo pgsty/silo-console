@@ -14,7 +14,8 @@ const messages: Dictionary = {
   "Update queued": "업데이트 대기 중",
   "Updating usage…": "사용량 업데이트 중…",
   Updated: "업데이트됨",
-  "Update failed — retry with Refresh": "업데이트 실패 — 새로 고침으로 다시 시도",
+  "Update failed — retry with Refresh":
+    "업데이트 실패 — 새로 고침으로 다시 시도",
   "Scan limit reached — operator action required":
     "스캔 한도 도달 — 관리자 조치 필요",
   "Usage listing not permitted": "사용량 조회 권한이 없습니다",
@@ -107,8 +108,7 @@ const messages: Dictionary = {
   "Slow · 240 ms": "느림 · 240 ms",
   "Save the JSON below as policy.json.":
     "아래 JSON을 policy.json으로 저장하세요.",
-  "Complete the form to see the command.":
-    "명령어를 보려면 양식을 작성하세요.",
+  "Complete the form to see the command.": "명령어를 보려면 양식을 작성하세요.",
   "For example, create your mcli alias with {command}.":
     "예를 들어, {command}로 mcli 별칭을 생성할 수 있습니다.",
   "Replace <SECRET> with your secret key. Secrets are never included in this preview.":
@@ -161,7 +161,8 @@ const messages: Dictionary = {
   "Back to Login": "로그인으로 돌아가기",
   "Return home": "홈으로 돌아가기",
   "404 Error": "404 오류",
-  "Sorry, the page could not be found.": "죄송합니다. 페이지를 찾을 수 없습니다.",
+  "Sorry, the page could not be found.":
+    "죄송합니다. 페이지를 찾을 수 없습니다.",
   "Unable to display this page.": "이 페이지를 표시할 수 없습니다.",
   "Reload the page or return home. Your preferences will be kept.":
     "페이지를 새로 고치거나 홈으로 돌아가세요. 설정은 유지됩니다.",
@@ -256,8 +257,7 @@ const messages: Dictionary = {
   "Up time": "가동 시간",
   "Backend type": "백엔드 유형",
   "Standard storage class parity": "표준 스토리지 클래스 패리티",
-  "Reduced redundancy storage class parity":
-    "저중복 스토리지 클래스 패리티",
+  "Reduced redundancy storage class parity": "저중복 스토리지 클래스 패리티",
   "Online Drive": "온라인 드라이브",
   "Offline Drive": "오프라인 드라이브",
   Unknown: "알 수 없음",
