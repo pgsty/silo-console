@@ -15,6 +15,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	mc "github.com/minio/mc/cmd"
@@ -458,6 +459,37 @@ func TestObjectManagerRejectsInvalidPageOptionsWithoutAllocating(t *testing.T) {
 	if calls := recorder.pageCalls(); len(calls) != 1 || calls[0].maxKeys != objectPageMaxSize || calls[0].token != "YS50eHQ=" {
 		t.Fatalf("calls = %+v", calls)
 	}
+}
+
+// Exercise the production timeouts without waiting three real minutes.
+func TestObjectManagerListingTimeouts(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		setTunable(t, &minioGetBucketLocationMock, func(context.Context, string) (string, error) {
+			time.Sleep(15 * time.Second)
+			return "us-east-1", nil
+		})
+		recorder := &listingRecorder{release: make(chan struct{})}
+		recorder.install(t)
+		session := newWSObjectSession(nil, minioClientMock{}, nil, "")
+
+		start := time.Now()
+		_, _, err := session.listObjectPage(&wsListing{ctx: t.Context()}, &objectsListOpts{BucketName: "public"})
+		if elapsed := time.Since(start); !errors.Is(err, errObjectPageTimeout) || elapsed != 2*time.Minute {
+			t.Fatalf("page including region lookup took %v, err=%v, want timeout at 2m", elapsed, err)
+		}
+
+		rewindProducer(t, 0, true)
+		listing, err := session.admit(1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		start = time.Now()
+		go session.runListing(listing, ObjectsRequest{Mode: "rewind", BucketName: "public", Date: "2026-01-01T00:00:00Z", RequestID: 1})
+		end := <-session.out
+		if elapsed := time.Since(start); !end.RequestEnd || !end.Truncated || elapsed != time.Minute {
+			t.Fatalf("rewind took %v, end=%+v, want truncation at 1m", elapsed, end)
+		}
+	})
 }
 
 func TestObjectManagerPageTimeoutCoversRegionLookup(t *testing.T) {

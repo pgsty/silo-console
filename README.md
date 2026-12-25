@@ -45,8 +45,8 @@ Korean translations and uses a single scrollbar in object previews.
 Console 2.8.6 uses Go 1.27.5 and silo-pkg v3.17.5. The MC replacement pins
 `v0.0.0-20261215195441-7b509c194670`, the source revision of mcli
 `RELEASE.2026-12-16T00-00-00Z` (`7b509c194670952f3635c6a5985f3d2368388a0b`).
-The upstream minio-go SDK remains at
-`v7.4.2-0.20261201125331-e5ff8843d678`.
+Current source uses upstream minio-go
+`v7.4.2-0.20261224194505-a625da073cc5`.
 [Dependency record](hack/deps-release.json).
 
 Console v2.6.0 added folder and bucket usage scans with on-demand refresh, durable

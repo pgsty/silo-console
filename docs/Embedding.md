@@ -1,7 +1,7 @@
 # Embedding Console in a SILO server
 
 The current Console source uses Go 1.27.5, silo-pkg v3.17.5 and upstream
-minio-go `v7.4.2-0.20261201125331-e5ff8843d678`. The module selects
+minio-go `v7.4.2-0.20261224194505-a625da073cc5`. The module selects
 `golang.org/x/net v0.65.0` and `golang.org/x/crypto v0.62.0`. Copy the README
 replacement block from the Console revision being embedded.
 
@@ -20,8 +20,9 @@ used silo-pkg v3.15.2 and mcli 20261026; each release retains its own
 [dependency record](https://github.com/pgsty/silo-console/blob/v2.7.0/hack/deps-release.json)
 at its tag.
 
-The generator is go-swagger v0.36.8. Its runtime and server-middleware use
-v0.33.5. Generated validators reject `null` entries in arrays of objects.
+Console keeps go-swagger v0.36.8 because v0.37.0 and v0.38.0 rename the
+KMS operations package from `k_m_s` to `kms`. The runtime and server-middleware
+use v0.36.0. Generated validators reject `null` entries in arrays of objects.
 For example, a bulk delete request with a null second entry reports an error
 at `files.1` before the handler runs. The default generated
 API documentation at `/api/v1/docs` loads Redoc 3 as an ES module from

@@ -54,7 +54,7 @@ func TestSwaggerDocumentationRoutes(t *testing.T) {
 	handler.ServeHTTP(docs, httptest.NewRequest(http.MethodGet, "/api/v1/docs", nil))
 	require.Equal(t, http.StatusOK, docs.Code)
 	require.Contains(t, docs.Header().Get("Content-Type"), "text/html")
-	require.Contains(t, docs.Body.String(), "<redoc spec-url='/swagger.json'>")
+	require.Contains(t, docs.Body.String(), `<redoc spec-url='/swagger.json' disable-telemetry="true">`)
 	require.Contains(t, docs.Body.String(), `<script type="module" src="https://cdn.jsdelivr.net/npm/redoc@3/bundles/redoc.standalone.js">`)
 
 	document := httptest.NewRecorder()
