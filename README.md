@@ -162,12 +162,12 @@ explicitly configured.
 ### Multilingual
 
 The UI supports English, Chinese, French, German, Russian, Spanish, Brazilian
-Portuguese, Japanese, Arabic and Turkish through a shared language menu. English
+Portuguese, Japanese, Arabic, Turkish and Korean through a shared language menu. English
 is the default and fallback; Chinese has complete first-party coverage. All
 dictionaries are bundled locally, so switching languages works offline without
 additional runtime dependencies. Documentation links use Chinese for Chinese
 and English for other languages. Server messages and log contents stay intact.
-Nine translated catalogs are separate gzip assets loaded with the application;
+Ten translated catalogs are separate gzip assets loaded with the application;
 content hashes allow unchanged catalogs to remain cached for a year. Switching
 languages preserves unsaved form values. Arabic uses right-to-left layout while
 object paths, bucket names, policy JSON and logs retain their original direction.
