@@ -1,5 +1,15 @@
 # Changelog
 
+## Release v2.8.7
+
+- Allow up to two minutes for an Object Browser page, including the bucket
+  region lookup. Cancellation and the one-minute rewind limit still apply.
+  ([#109](https://github.com/pgsty/silo-console/pull/109),
+  [SILO #444](https://github.com/pgsty/silo/issues/444))
+- Select silo-pkg v3.17.6 and update the S3 SDK, OpenAPI runtime and
+  PostgreSQL driver. The generated API remains unchanged.
+  ([#110](https://github.com/pgsty/silo-console/pull/110))
+
 ## Release v2.8.6
 
 - Return HTTP 400 for invalid access key expiration times reported by SILO

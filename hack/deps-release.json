@@ -11,10 +11,10 @@
     {
       "selection": "direct",
       "import": "github.com/pgsty/silo-pkg/v3",
-      "version": "v3.17.5",
+      "version": "v3.17.6",
       "kind": "module_tag",
-      "tag": "v3.17.5",
-      "commit": "9f986555c937113bfa7a7f08af8b09a6ae064dab",
+      "tag": "v3.17.6",
+      "commit": "ee7ff87f1f34d4d9d07b2735caf4907c19711900",
       "repository": "pgsty/silo-pkg"
     },
     {
