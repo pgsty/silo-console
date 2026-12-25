@@ -34,16 +34,15 @@
 > sponsored by MinIO, Inc. The MinIO name is used only to identify the upstream
 > project and compatibility lineage.
 
-## SILO Console 2.8.5
+## SILO Console 2.8.6
 
-Bucket usage scans now make progress when a listing takes longer than the
-worker time slice. The worker can process a late page before yielding.
-The total scan timeout and database schema are unchanged.
-[Changelog](CHANGELOG.md#release-v285) · [v2.8.5 downloads](https://github.com/pgsty/silo-console/releases/tag/v2.8.5)
+Console now reports invalid access key expiration times as HTTP 400, adds
+Korean translations and uses a single scrollbar in object previews.
+[Changelog](CHANGELOG.md#release-v286) · [Downloads](https://github.com/pgsty/silo-console/releases)
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-Console 2.8.5 uses Go 1.27.5 and silo-pkg v3.17.5. The MC replacement pins
+Console 2.8.6 uses Go 1.27.5 and silo-pkg v3.17.5. The MC replacement pins
 `v0.0.0-20261215195441-7b509c194670`, the source revision of mcli
 `RELEASE.2026-12-16T00-00-00Z` (`7b509c194670952f3635c6a5985f3d2368388a0b`).
 The upstream minio-go SDK remains at
