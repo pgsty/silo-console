@@ -131,6 +131,7 @@
     "braces@npm:~3.0.2": "patch:braces@npm%3A3.0.3#~/.yarn/patches/braces-npm-3.0.3-582c14023c.patch",
     "braces@npm:^3.0.3": "patch:braces@npm%3A3.0.3#~/.yarn/patches/braces-npm-3.0.3-582c14023c.patch",
     "moment": "^2.31.0",
+    "parse5@npm:^7.1.2": "8.1.1",
     "smol-toml": "^1.9.1"
   },
   "packageManager": "yarn@4.13.0",

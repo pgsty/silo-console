@@ -20665,7 +20665,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ================================================================
 
-entities@6.0.1 (BSD-2-Clause)
+entities@9.0.0 (BSD-2-Clause)
 https://www.npmjs.com/package/entities
 ----------------------------------------------------------------
 Copyright (c) Felix Böhm
@@ -21539,12 +21539,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ================================================================
 
-hast-util-from-html@2.0.3 (MIT)
+hast-util-from-html@2.1.0 (MIT)
 https://www.npmjs.com/package/hast-util-from-html
 ----------------------------------------------------------------
 (The MIT License)
 
-Copyright (c) 2022 Titus Wormer <tituswormer@gmail.com>
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -24597,7 +24597,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ================================================================
 
-parse5@7.3.0 (MIT)
+parse5@8.1.1 (MIT)
 https://www.npmjs.com/package/parse5
 ----------------------------------------------------------------
 Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)
