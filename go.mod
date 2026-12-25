@@ -104,7 +104,7 @@ require (
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
 	github.com/go-openapi/analysis v1.0.5 // indirect
-	github.com/go-openapi/codegen/mangling v0.0.11 // indirect
+	github.com/go-openapi/codegen/mangling v0.0.12 // indirect
 	github.com/go-openapi/codescan v0.36.10 // indirect
 	github.com/go-openapi/core/json v0.0.5 // indirect
 	github.com/go-openapi/go-yaml v0.0.8 // indirect
