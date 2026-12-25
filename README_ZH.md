@@ -8,9 +8,9 @@ SILO 对象存储的 Web 管理控制台，由 Pigsty 社区维护。前端使�
 
 这是从开源 MinIO Console 延续而来的独立项目，与 MinIO, Inc. 无隶属、赞助或背书关系。MinIO 名称用于说明上游来源与兼容谱系。
 
-## SILO Console 2.8.5
+## SILO Console 2.8.6
 
-当列举对象比扫描时间片更慢时，后台任务可以继续处理刚返回的一页数据，按完整对象版本组保存进度。总扫描时限和数据库结构不变。[变更日志](CHANGELOG.md#release-v285) · [下载 v2.8.5](https://github.com/pgsty/silo-console/releases/tag/v2.8.5)
+访问密钥过期时间无效时，控制台会返回 HTTP 400。本版还新增了韩语界面，并修复了对象预览中的双滚动条问题。[变更日志](CHANGELOG.md#release-v286) · [下载](https://github.com/pgsty/silo-console/releases)
 
 本版使用 Go 1.27.5 和 silo-pkg v3.17.5。MC replacement 固定为 `v0.0.0-20261215195441-7b509c194670`，对应 mcli `RELEASE.2026-12-16T00-00-00Z` 的源码提交 `7b509c194670952f3635c6a5985f3d2368388a0b`。上游 minio-go SDK 保持在 `v7.4.2-0.20261201125331-e5ff8843d678`。[发布依赖记录](hack/deps-release.json)。
 
@@ -76,7 +76,7 @@ make console
 CONSOLE_MINIO_SERVER=http://127.0.0.1:9000 ./console server
 ```
 
-保留的 Go 模块路径没有 `/v2` 后缀。当前 v2.8.5 源码的依赖与 replacement 见 [Embedding.md](docs/Embedding.md) 和[英文 README](README.md#status-and-compatibility)。嵌入时使用所选提交的 Go 伪版本，并显式复制 MC replacement；Go 不会继承依赖的替换配置。共享代码直接使用 `github.com/pgsty/silo-pkg/v3`；经 `minio/colorjson` 引入的间接 `minio/pkg/v3` 保持独立，不替换为 silo-pkg。
+保留的 Go 模块路径没有 `/v2` 后缀。当前 v2.8.6 源码的依赖与 replacement 见 [Embedding.md](docs/Embedding.md) 和[英文 README](README.md#status-and-compatibility)。嵌入时使用所选提交的 Go 伪版本，并显式复制 MC replacement；Go 不会继承依赖的替换配置。共享代码直接使用 `github.com/pgsty/silo-pkg/v3`；经 `minio/colorjson` 引入的间接 `minio/pkg/v3` 保持独立，不替换为 silo-pkg。
 
 前端开发见 [DEVELOPMENT.md](DEVELOPMENT.md) 与 [web-app/README.md](web-app/README.md)。工具链及 TLS 兼容细节、功能截图和维护范围见[英文 README](README.md)。
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## Release v2.8.6
+
+- Return HTTP 400 for invalid access key expiration times reported by SILO
+  ([#106](https://github.com/pgsty/silo-console/pull/106)).
+- Add Korean translations and remove the nested scrollbar in object previews
+  ([#102](https://github.com/pgsty/silo-console/pull/102),
+  [#105](https://github.com/pgsty/silo-console/pull/105)).
+- Rebuild the embedded frontend with updated parse5 and es-toolkit dependencies
+  ([#107](https://github.com/pgsty/silo-console/pull/107)).
+
 ## Release v2.8.5
 
 - Rebuild the embedded frontend and select silo-pkg v3.17.5, mcli
