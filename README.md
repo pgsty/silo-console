@@ -43,8 +43,8 @@ keeps the 120-second page timeout for slow buckets and supports cancellation.
 [English](README.md) · [简体中文](README_ZH.md)
 
 Console 2.8.8 uses Go 1.27.5 and silo-pkg v3.17.6. The MC replacement pins
-`v0.0.0-20261226023446-4c699ba80316`, the source revision of mcli
-`RELEASE.2026-12-26T00-00-00Z` (`4c699ba8031656b90d00740fe0a7a76c407f61a9`).
+`v0.0.0-20261226025856-d0f8ffa4ded5`, the source revision of mcli
+`RELEASE.2026-12-26T00-00-00Z` (`d0f8ffa4ded599b5fd24fd71214b788909e64df6`).
 Current source uses upstream minio-go
 `v7.4.2-0.20261224194505-a625da073cc5`.
 [Dependency record](hack/deps-release.json).
@@ -228,7 +228,7 @@ and resolves `github.com/minio/minio-go/v7` upstream. The maintained mc source
 keeps the compatibility module path `github.com/minio/mc` and lives in
 `pgsty/mc`. Console pins an immutable Go pseudo-version: either a published
 calendar release or a commit accepted on main with successful CI. The current
-selection is `4c699ba8031656b90d00740fe0a7a76c407f61a9` (`4c699ba80316`) recorded as
+selection is `d0f8ffa4ded599b5fd24fd71214b788909e64df6` (`d0f8ffa4ded5`) recorded as
 `source_commit` in `hack/deps-release.json`. An embedding server must
 copy this replacement because Go ignores replacements declared by dependency
 modules:
@@ -236,7 +236,7 @@ modules:
 <!-- silo-replacements:begin -->
 ```go
 replace (
-	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261226023446-4c699ba80316
+	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261226025856-d0f8ffa4ded5
 )
 ```
 <!-- silo-replacements:end -->

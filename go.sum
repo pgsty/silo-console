@@ -292,8 +292,8 @@ github.com/pandatix/go-abnf v0.6.0/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8
 github.com/pborman/getopt v0.0.0-20170112200414-7148bc3a4c30/go.mod h1:85jBQOZwpVEaDAr341tbn15RS4fCAsIst0qp7i8ex1o=
 github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
 github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
-github.com/pgsty/mc v0.0.0-20261226023446-4c699ba80316 h1:NC4XD9bhuMcjwhUw5ZgPliguGd0d0nhnwmQZux70IU8=
-github.com/pgsty/mc v0.0.0-20261226023446-4c699ba80316/go.mod h1:mRMFyLhmq5OEph613fD+dwJ7M9AePVnkG/mVBy/e4kA=
+github.com/pgsty/mc v0.0.0-20261226025856-d0f8ffa4ded5 h1:19nVuP2A7+1SD0LeFQchQ9NG1tBLKp/af2aG0o1chD0=
+github.com/pgsty/mc v0.0.0-20261226025856-d0f8ffa4ded5/go.mod h1:9Db21zO5xKwtTGOxWaW2NyhRCrIGkI1JM/jdxtGgEpk=
 github.com/pgsty/silo-pkg/v3 v3.17.6 h1:u/Tu0Tu7K87fF71htivmhBy38L0X6eTLUQE3FBZLBgE=
 github.com/pgsty/silo-pkg/v3 v3.17.6/go.mod h1:LZajr1yFWGCrtE5c60VP89s9YKyw0JzP7eJO2mc2sYA=
 github.com/philhofer/fwd v1.2.1 h1:UtpS73q8bFgy/yH3gCq8LSNvj5gv/FowNOiWZa7uKwQ=
@@ -383,8 +383,8 @@ github.com/vbauerster/cupwriter v0.0.6 h1:0q4xXSdVhrFlpczqW/TJslKhLMyf1CnIC239W1
 github.com/vbauerster/cupwriter v0.0.6/go.mod h1:HIwiGShg38/39J1f4V6SB3YNlM+fPxhU4hV5IyC+l1c=
 github.com/vbauerster/mpb/v8 v8.17.1 h1:yvWMKTT6fGmvElFd6m75lGOyILZPDoZK/nnuR/NgnQg=
 github.com/vbauerster/mpb/v8 v8.17.1/go.mod h1:MuzOz7HK+6kg6uMbAxETDl7CKqu/JVc71F63AETds0Q=
-github.com/xo/terminfo v1.3.1 h1:4ZwPCuu4PEFw0PkNp3Hv/x3gqvgLCzYhurszsj101cM=
-github.com/xo/terminfo v1.3.1/go.mod h1:lGzkSo8Fe7IRh/w+Gqz7n5mDog4FVXCj3gy/DYTBqio=
+github.com/xo/terminfo v1.3.2 h1:DgUh0gM335rFN69FVaWQEMZmtFRcFIg3YwSJaR0wa6c=
+github.com/xo/terminfo v1.3.2/go.mod h1:lGzkSo8Fe7IRh/w+Gqz7n5mDog4FVXCj3gy/DYTBqio=
 github.com/yusufpapurcu/wmi v1.2.4 h1:zFUKzehAFReQwLys1b/iSMl+JQGSCSjtVqQn9bBrPo0=
 github.com/yusufpapurcu/wmi v1.2.4/go.mod h1:SBZ9tNy3G9/m5Oi98Zks0QjeHVDvuK0qfxQmPyzfmi0=
 github.com/zeebo/xxh3 v1.2.1 h1:67W18w/+gLuaatnXntsbCnNXSPlVvsZ3IA1psG2Yea8=
