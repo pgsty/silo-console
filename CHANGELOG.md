@@ -1,5 +1,14 @@
 # Changelog
 
+## Release v2.8.8
+
+- Build with the same client source as mcli 20261226
+  ([mc #197](https://github.com/pgsty/mc/pull/197),
+  [mc #198](https://github.com/pgsty/mc/pull/198)). Update the Swagger
+  generator dependency `codegen/mangling` to v0.0.12. The API is unchanged.
+- Retain the two-minute Object Browser page timeout introduced in v2.8.7
+  for slow bucket listings ([SILO #444](https://github.com/pgsty/silo/issues/444)).
+
 ## Release v2.8.7
 
 - Allow up to two minutes for an Object Browser page, including the bucket

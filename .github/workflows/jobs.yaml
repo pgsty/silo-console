@@ -25,7 +25,7 @@ env:
   # maintained SILO server.
   MINIO_VERSION: silo-test:${{ github.run_id }}
   # The SILO candidate used for the Console release acceptance campaign.
-  SILO_TEST_REVISION: 8f47e5851194f87b1b917e1c3f90a731c5cd534f
+  SILO_TEST_REVISION: a5b4d63c3efe730caec33d0293b0bcc2d9197385
 
 jobs:
   compile-silo:
