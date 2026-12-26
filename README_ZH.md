@@ -10,7 +10,7 @@ SILO 对象存储的 Web 管理控制台，由 Pigsty 社区维护。前端使�
 
 ## SILO Console 2.8.8
 
-Console 与 mcli 20261226 使用同一份客户端源码。对象浏览器保留 120 秒的单页超时，支持随时取消请求。[变更日志](CHANGELOG.md#release-v288) · [下载](https://github.com/pgsty/silo-console/releases)
+Console 与 mcli 20261226 使用同一份客户端源码。对象浏览器保留 120 秒的单页超时，支持随时取消请求。[变更日志](CHANGELOG.md#release-v288) · [2.8.8 发布说明](https://silo.pgsty.com/zh/release/console/2.8.8/) · [下载](https://silo.pgsty.com/zh/download/#console)
 
 本版使用 Go 1.27.5 和 silo-pkg v3.17.6。MC replacement 固定为 `v0.0.0-20261226025856-d0f8ffa4ded5`，对应 mcli `RELEASE.2026-12-26T00-00-00Z` 的源码提交 `d0f8ffa4ded599b5fd24fd71214b788909e64df6`。当前源码使用上游 minio-go SDK `v7.4.2-0.20261224194505-a625da073cc5`。[发布依赖记录](hack/deps-release.json)。
 
