@@ -21,9 +21,9 @@
       "selection": "replace",
       "import": "github.com/minio/mc",
       "replacement": "github.com/pgsty/mc",
-      "version": "v0.0.0-20261215195441-7b509c194670",
+      "version": "v0.0.0-20261226023446-4c699ba80316",
       "kind": "source_commit",
-      "commit": "7b509c194670952f3635c6a5985f3d2368388a0b",
+      "commit": "4c699ba8031656b90d00740fe0a7a76c407f61a9",
       "repository": "pgsty/mc"
     }
   ]

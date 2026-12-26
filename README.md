@@ -34,17 +34,17 @@
 > sponsored by MinIO, Inc. The MinIO name is used only to identify the upstream
 > project and compatibility lineage.
 
-## SILO Console 2.8.7
+## SILO Console 2.8.8
 
-The Object Browser now allows up to 120 seconds to load a page from a slow
-bucket. Cancelling a request still stops the listing immediately.
-[Changelog](CHANGELOG.md#release-v287) · [Downloads](https://github.com/pgsty/silo-console/releases)
+Console uses the same client source as mcli 20261226. The Object Browser
+keeps the 120-second page timeout for slow buckets and supports cancellation.
+[Changelog](CHANGELOG.md#release-v288) · [Downloads](https://github.com/pgsty/silo-console/releases)
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-Console 2.8.7 uses Go 1.27.5 and silo-pkg v3.17.6. The MC replacement pins
-`v0.0.0-20261215195441-7b509c194670`, the source revision of mcli
-`RELEASE.2026-12-16T00-00-00Z` (`7b509c194670952f3635c6a5985f3d2368388a0b`).
+Console 2.8.8 uses Go 1.27.5 and silo-pkg v3.17.6. The MC replacement pins
+`v0.0.0-20261226023446-4c699ba80316`, the source revision of mcli
+`RELEASE.2026-12-26T00-00-00Z` (`4c699ba8031656b90d00740fe0a7a76c407f61a9`).
 Current source uses upstream minio-go
 `v7.4.2-0.20261224194505-a625da073cc5`.
 [Dependency record](hack/deps-release.json).
@@ -58,8 +58,9 @@ in `go.mod`; existing policy semantics and output compatibility selections remai
 See [GitHub Releases](https://github.com/pgsty/silo-console/releases) for publication
 status and artifacts, and [CHANGELOG.md](CHANGELOG.md#release-v272) for 2.7.2 and 2.7.1 changes.
 
-SILO Server 20261216000000 embeds Console v2.8.5. Server 20261207070000
-embeds Console v2.8.2. Server 20261112 embeds Console
+SILO Server 20261226000000 embeds Console v2.8.7 (`2ed884b48846`) and
+uses the mcli 20261216 source revision. Server 20261216000000 embeds
+Console v2.8.5. Server 20261207070000 embeds Console v2.8.2. Server 20261112 embeds Console
 v2.7.2 (`0e7953ff59c4`); Server 20261109 embeds Console v2.7.0 (`4e91ae506e70`);
 and Server 20261026 embeds Console v2.5.1 (including the IAM cache repair
 required by policy **Reset to default**). Updating standalone Console does not
@@ -227,7 +228,7 @@ and resolves `github.com/minio/minio-go/v7` upstream. The maintained mc source
 keeps the compatibility module path `github.com/minio/mc` and lives in
 `pgsty/mc`. Console pins an immutable Go pseudo-version: either a published
 calendar release or a commit accepted on main with successful CI. The current
-selection is `7b509c194670952f3635c6a5985f3d2368388a0b` (`7b509c194670`) recorded as
+selection is `4c699ba8031656b90d00740fe0a7a76c407f61a9` (`4c699ba80316`) recorded as
 `source_commit` in `hack/deps-release.json`. An embedding server must
 copy this replacement because Go ignores replacements declared by dependency
 modules:
@@ -235,7 +236,7 @@ modules:
 <!-- silo-replacements:begin -->
 ```go
 replace (
-	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261215195441-7b509c194670
+	github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261226023446-4c699ba80316
 )
 ```
 <!-- silo-replacements:end -->
