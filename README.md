@@ -38,7 +38,7 @@
 
 Console uses the same client source as mcli 20261226. The Object Browser
 keeps the 120-second page timeout for slow buckets and supports cancellation.
-[Changelog](CHANGELOG.md#release-v288) · [Downloads](https://github.com/pgsty/silo-console/releases)
+[Changelog](CHANGELOG.md#release-v288) · [2.8.8 release notes](https://silo.pgsty.com/release/console/2.8.8/) · [Downloads](https://silo.pgsty.com/download/#console)
 
 [English](README.md) · [简体中文](README_ZH.md)
 
